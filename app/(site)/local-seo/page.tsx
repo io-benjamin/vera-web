@@ -93,7 +93,7 @@ export default function LocalSeoPage() {
         </section>
       </Container>
 
-      <CtaBand title={<>Where&apos;s your pin<br />right now?</>} href="/free-website-check" label="Get a free rank check" />
+      <CtaBand title={<>Where do you show up<br />on Google?</>} href="/free-website-check" label="Get a free rank check" />
     </>
   );
 }
