@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="bg-ink text-on-dark">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[2fr_1fr_1fr] lg:px-14">
         <div>
-          <Logo size={52} tone="dark" />
+          <Logo size={60} tone="dark" />
           <p className="mt-4 max-w-sm text-[17px] leading-relaxed">{site.tagline}</p>
           <p className="font-mono mt-6 text-[13px]">
             Based in {site.city}, {site.region} · Serving Chesterfield, Richmond and beyond

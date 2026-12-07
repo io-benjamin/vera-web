@@ -15,7 +15,7 @@ export default function Header() {
     <header className="relative z-20 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
       <div className="flex items-center justify-between gap-4 py-6">
         <Link href="/" className="no-underline" aria-label="Vera home">
-          <Logo size={38} animate={pathname === '/'} />
+          <Logo size={48} animate={pathname === '/'} />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-medium md:flex">
           {nav.map((item) => (
