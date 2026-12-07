@@ -6,7 +6,7 @@ import { guides } from '@/lib/guides';
 import { breadcrumbSchema } from '@/lib/schema';
 
 const description =
-  'Plain-English guides for small business owners in Chester, Chesterfield and Richmond, VA: local SEO costs, Google Business Profile, reviews and practical AI.';
+  'Plain-English answers for small business owners in Chester, Chesterfield and Richmond, VA: what local SEO costs, signs your Google listing is losing customers, reviews and practical AI.';
 
 export const metadata: Metadata = {
   title: 'Guides: Local SEO and Practical AI for Small Business',
@@ -21,9 +21,9 @@ export default function GuidesIndex() {
       <JsonLd data={breadcrumbSchema([{ name: 'Guides', path: '/guides' }])} />
       <PageHero
         eyebrow="Guides"
-        title="Do it"
-        accent="yourself."
-        lede="Straight answers to the questions owners ask us most. Everything here works whether you hire us or not."
+        title="Know before"
+        accent="you hire."
+        lede="Straight answers to what owners ask us most: what it costs, what is working, and what is quietly costing you customers."
       />
       <Container>
         <ul className="grid gap-4 pb-20 md:grid-cols-2">
