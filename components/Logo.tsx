@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 
 /**
  * Vera logo: a search key whose screen shows a ranked list (the "Top Spot" bars).
- * The green bar is #1. Change VARIANT to swap the key style everywhere.
+ * The green bar is #1; in the intro it climbs from #3 to #1, then the list tapers into a V. Change VARIANT to swap the key style everywhere.
  */
 export type KeyVariant = 'keycap' | 'tile' | 'front';
 export const VARIANT: KeyVariant = 'keycap';
@@ -13,18 +13,32 @@ const FINAL: [number, number, number][] = [
   [24, 40, 52],
   [39, 66, 22],
 ];
-// Where each bar starts in the intro: a plain left-aligned list with the green one last...
-const LIST: [number, number, number][] = [
-  [10, 66, 44],
-  [10, 14, 60],
-  [10, 40, 52],
-];
-// ...then the green one climbs to the top before the list tapers into a V.
-const CLIMB: [number, number, number][] = [
-  [10, 14, 44],
-  [10, 40, 60],
-  [10, 66, 52],
-];
+// Intro motion, as a ranking: list widths per bar, then the slot order top to bottom at each step.
+// The green bar starts third, overtakes one position at a time, then the list tapers into the V.
+const LIST_W = [44, 60, 52];
+const SLOT_Y = [14, 40, 66];
+const ORDERS = { t0: [1, 2, 0], t1: [1, 0, 2], t2: [0, 1, 2] } as const;
+const PASS = 16; // how far the green bar slides out while overtaking
+
+type Box = [number, number, number];
+function listBox(order: readonly number[], i: number): Box {
+  return [10, SLOT_Y[order.indexOf(i)], LIST_W[i]];
+}
+function midBox(a: Box, b: Box, push: number): Box {
+  return [(a[0] + b[0]) / 2 + push, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+}
+function stages(i: number): Record<string, Box> {
+  const t0 = listBox(ORDERS.t0, i);
+  const t1 = listBox(ORDERS.t1, i);
+  const t2 = listBox(ORDERS.t2, i);
+  return {
+    t0,
+    t1m: midBox(t0, t1, i === 0 ? PASS : i === 2 ? -3 : 0),
+    t1,
+    t2m: midBox(t1, t2, i === 0 ? PASS : i === 1 ? -3 : 0),
+    t2,
+  };
+}
 
 const KEY = {
   keycap: { cx: 55, cy: 44.5, s: 0.44 },
@@ -39,18 +53,19 @@ const DARK: Colors = { ink: 'var(--cream)', accent: 'var(--mint)', face: 'var(--
 function Bars({ cx, cy, s, ink, accent, animate }: { cx: number; cy: number; s: number; ink: string; accent: string; animate?: boolean }) {
   const ox = cx - 50 * s;
   const oy = cy - 50 * s;
+  // Green is drawn last so it passes in front of the bars it overtakes.
+  const order = [2, 1, 0];
   return (
     <>
-      {FINAL.map(([x, y, w], i) => {
-        const vars = (from: [number, number, number], n: 1 | 2) => ({
-          [`--dx${n}`]: `${((from[0] - x) * s).toFixed(2)}px`,
-          [`--dy${n}`]: `${((from[1] - y) * s).toFixed(2)}px`,
-          [`--sx${n}`]: (from[2] / w).toFixed(3),
-        });
-        const style = {
-          transformOrigin: `${ox + x * s}px ${oy + y * s}px`,
-          ...(animate ? { ...vars(LIST[i], 1), ...vars(CLIMB[i], 2) } : {}),
-        } as CSSProperties;
+      {order.map((i) => {
+        const [x, y, w] = FINAL[i];
+        const vars: Record<string, string> = {};
+        if (animate) {
+          for (const [name, [bx, by, bw]] of Object.entries(stages(i))) {
+            vars[`--${name}`] = `translate(${((bx - x) * s).toFixed(2)}px, ${((by - y) * s).toFixed(2)}px) scaleX(${(bw / w).toFixed(3)})`;
+          }
+        }
+        const style = { transformOrigin: `${ox + x * s}px ${oy + y * s}px`, ...vars } as CSSProperties;
         return (
           <rect
             key={i}
