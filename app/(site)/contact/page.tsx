@@ -37,7 +37,7 @@ export default function ContactPage() {
             {site.phone && (
               <div>
                 <dt className="font-mono text-[13px] text-muted">Phone</dt>
-                <dd><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="link-underline">{site.phone}</a></dd>
+                <dd><a href={`tel:${site.phoneTel}`} className="link-underline">{site.phone}</a></dd>
               </div>
             )}
             <div>

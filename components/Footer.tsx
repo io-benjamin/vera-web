@@ -16,7 +16,7 @@ export default function Footer() {
             {site.phone && (
               <>
                 {' · '}
-                <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="link-underline text-[var(--cream)]">{site.phone}</a>
+                <a href={`tel:${site.phoneTel}`} className="link-underline text-[var(--cream)]">{site.phone}</a>
               </>
             )}
           </p>
