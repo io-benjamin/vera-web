@@ -28,7 +28,7 @@ export default function AboutPage() {
         eyebrow="About · Chester, VA"
         title="Local people,"
         accent="local search."
-        lede="Vera started at a taco truck. Ben builds websites and software, and his family runs Tacontigo in Chester. Fixing the truck's Google presence showed how much small businesses lose to things that are quick to fix. Vera does that work for other local businesses."
+        lede="Vera is run by Ben, who builds websites and software in Chester, VA. Helping his family's business show up on Google made it clear how many customers local businesses lose to problems that are quick to fix. Vera does that work for restaurants, salons, contractors, clinics, shops and any business people search for nearby."
       />
       {/* TODO(Ben): add a real photo of you and a few lines in your own words. */}
       <Container>
@@ -43,7 +43,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mt-10 text-[18px] text-body">
-            See it in practice in <Link href="/work/tacontigo" className="link-underline">the Tacontigo case study</Link>.
+            See it in practice on <Link href="/work" className="link-underline">our work page</Link>.
           </p>
         </section>
       </Container>

@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { caseStudies, pastWork } from '@/lib/site';
 
-const description = 'Case studies and websites from Vera: local SEO results logged fix by fix, starting with a Chester, VA taco truck.';
+const description = 'Case studies and websites from Vera: local SEO results logged fix by fix, for local businesses in Chester and Richmond, VA.';
 
 export const metadata: Metadata = {
   title: 'Work: Local SEO Case Studies and Websites',

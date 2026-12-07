@@ -4,7 +4,7 @@ import ProfileMeter from '@/components/ProfileMeter';
 import { Container, CtaBand, FaqList, PageHero, SectionTitle } from '@/components/Blocks';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
-import { seoFaqs } from '@/lib/site';
+import { industries, seoFaqs } from '@/lib/site';
 
 const description =
   'Organic local SEO for small businesses in Chester, Richmond and Chesterfield, VA. Google Business Profile, listings, reviews and website fixes that move you up the map, with no ads.';
@@ -70,6 +70,16 @@ export default function LocalSeoPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="pb-20">
+          <SectionTitle>Who it&apos;s for</SectionTitle>
+          <p className="mt-5 max-w-[40em] text-[18px] leading-relaxed text-body">Any business whose customers search nearby. The work is the same; the searches and the competitors change.</p>
+          <ul className="mt-8 flex flex-wrap gap-3">
+            {industries.map((ind) => (
+              <li key={ind.name} data-reveal className="border-[1.5px] border-ink px-4 py-2.5 text-[16px] font-semibold">{ind.name}</li>
+            ))}
+          </ul>
         </section>
 
         <section className="flex flex-wrap gap-14 pb-20">
