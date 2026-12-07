@@ -24,6 +24,10 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          {/* Plain <a>: the portal has its own layout and sign-in middleware. */}
+          <a href="/portal" className="nav-link hidden text-[15px] font-medium lg:block">
+            Client login
+          </a>
           <span className="hidden sm:block">
             <Link href="/free-website-check" className="btn btn-ink text-[15px]">
               Free rank check
@@ -53,6 +57,11 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href="/portal" className="font-display block border-b border-line py-4 text-3xl no-underline">
+                Client login
+              </a>
+            </li>
             <li className="pt-5">
               <Link href="/free-website-check" onClick={() => setOpen(false)} className="btn btn-forest w-full">
                 Free rank check
