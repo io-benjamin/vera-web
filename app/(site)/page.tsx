@@ -57,7 +57,7 @@ export default function Home() {
             <h2 className="font-display mt-3 text-[56px] leading-[0.9] sm:text-[64px]">Climb the map</h2>
             <p className="mt-5 max-w-[30em] text-[19px] leading-relaxed text-body">
               Your Google profile, listings, reviews and website, fixed in the order that moves the map fastest and tracked
-              against where you started. You watch your pin move.
+              against where you started. You watch yourself move up.
             </p>
             <Link href="/local-seo" className="link-underline mt-6 inline-block py-2 text-[17px] font-semibold text-forest">How local SEO works →</Link>
           </div>
@@ -113,7 +113,7 @@ export default function Home() {
       </section>
 
       <div className="pt-4" />
-      <CtaBand title={<>Where&apos;s your pin<br />right now?</>} href="/free-website-check" label="Get a free rank check" />
+      <CtaBand title={<>Where do you show up<br />on Google?</>} href="/free-website-check" label="Get a free rank check" />
     </>
   );
 }
