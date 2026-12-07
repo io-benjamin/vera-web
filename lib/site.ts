@@ -5,8 +5,9 @@ export const site = {
   name: 'Vera',
   url: 'https://tryvera.dev',
   email: 'hello@tryvera.dev',
-  // TODO(Ben): add the business phone once there is one. Leave null to hide it everywhere.
-  phone: null as string | null,
+  // Set to null to hide the phone everywhere.
+  phone: '(804) 655-1368' as string | null,
+  phoneTel: '+18046551368',
   city: 'Chester',
   region: 'VA',
   areaServed: ['Chester, VA', 'Chesterfield County, VA', 'Richmond, VA', 'Midlothian, VA', 'Henrico, VA'],

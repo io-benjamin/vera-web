@@ -10,7 +10,7 @@ export function businessSchema() {
     name: site.name,
     url: site.url,
     email: site.email,
-    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.phone ? { telephone: site.phoneTel } : {}),
     description: site.description,
     logo: `${site.url}/logo.svg`,
     image: `${site.url}/opengraph-image`,
