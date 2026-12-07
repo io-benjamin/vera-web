@@ -44,6 +44,7 @@ export function PortalShell({
           {viewer.mode === 'live' && (
             <form action="/portal/auth/signout" method="post" className="portal-noprint flex items-center gap-3 text-sm">
               <span className="hidden text-portal-muted sm:inline">{viewer.email}</span>
+              <a href="/portal/set-password" className="hidden text-portal-muted underline hover:text-portal-ink sm:inline">Change password</a>
               <button className="border-[1.5px] border-portal-ink px-3 py-1.5 hover:bg-portal-sunken">Sign out</button>
             </form>
           )}
