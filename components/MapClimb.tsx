@@ -5,7 +5,7 @@ import { useTicker } from './useTicker';
 const QUERIES = ['plumber near me', 'hair salon chester va', 'dentist open saturday', 'roof repair midlothian', 'tacos near me', 'auto repair near me'];
 const OUR_RANK = [6, 4, 3, 2, 1, 1];
 const OTHERS = ['Competitor A', 'Competitor B', 'Competitor C', 'Competitor D', 'Competitor E'];
-const STEP_TICKS = 22;
+const STEP_TICKS = 32;
 
 // Hero animation: a search types itself while "Your business" climbs the map results.
 export default function MapClimb() {
@@ -19,7 +19,7 @@ export default function MapClimb() {
   const pinR = 6 + (7 - ours) * 2.5;
 
   return (
-    <div ref={ref} className="relative min-h-[560px] border-[1.5px] border-ink bg-paper" role="img" aria-label="Animation: a local search on Google while your business climbs from sixth to first place in the map results.">
+    <div ref={ref} className="relative min-h-[560px] border border-line bg-paper" role="img" aria-label="Animation: a local search on Google while your business climbs from sixth to first place in the map results.">
       <svg viewBox="0 0 520 560" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <g stroke="var(--line)" strokeWidth="10" fill="none" strokeLinecap="round">
           <path d="M-20 120 C 120 140, 260 90, 540 150" />
@@ -48,7 +48,7 @@ export default function MapClimb() {
         </span>
       </div>
 
-      <div className="absolute bottom-6 left-6 right-6 h-[336px] border-[1.5px] border-ink bg-paper" aria-hidden="true">
+      <div className="absolute bottom-6 left-6 right-6 h-[336px] border border-line bg-paper" aria-hidden="true">
         <div className="font-mono border-b border-line px-4 py-2.5 text-[11px] uppercase tracking-[0.08em] text-muted">Map results · organic</div>
         <div className="relative h-[296px] overflow-hidden">
           {rows.map((r) => (

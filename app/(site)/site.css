@@ -47,8 +47,8 @@
 @keyframes vera-pulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
 @keyframes vera-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes vera-blink { 50% { opacity: 0; } }
-.vera-pin-pulse { transform-box: fill-box; transform-origin: center; animation: vera-pulse 1.8s ease-out infinite; }
-.vera-marquee { animation: vera-marquee 70s linear infinite; white-space: pre; }
+.vera-pin-pulse { transform-box: fill-box; transform-origin: center; animation: vera-pulse 3.2s ease-out infinite; }
+.vera-marquee { animation: vera-marquee 60s linear infinite; }
 .vera-caret { animation: vera-blink 1s steps(1) infinite; }
 
 /* Scroll reveal: content is visible by default; JS adds .reveal-ready to animate it in. */
