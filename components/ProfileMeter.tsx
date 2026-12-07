@@ -2,7 +2,7 @@
 
 import { useTicker } from './useTicker';
 
-const CHECKS = ['Right categories', 'Services listed', 'Hours, holidays included', 'Fresh photos', 'Weekly posts', 'Reviews answered', 'Same name, phone, address everywhere'];
+const CHECKS = ['Found for the right searches', 'Details correct everywhere', 'Looks open and active', 'Reviews coming in', 'Every review answered', 'Protected from bad edits', 'Climbing the map'];
 
 // Animated checklist: a Google Business Profile gets fixed item by item while the strength score fills.
 export default function ProfileMeter() {

@@ -96,7 +96,7 @@ export default function Home() {
           <ol className="mt-14 grid gap-6 md:grid-cols-3">
             {[
               ['Audit', 'Where you rank today for the searches that matter, next to 3 competitors.'],
-              ['Fix', 'Google profile, listings and website, fastest wins first. Every change logged.'],
+              ['Fix', "We handle the fixes, fastest wins first. You don't lift a finger."],
               ['Report', 'One page a month: calls, map position and reviews against where you started.'],
             ].map(([t, d], i) => (
               <li key={t} data-reveal className="flex gap-5">

@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 const description =
-  'Google Business Profile optimization for small businesses in Chester and Richmond, VA: categories, services, hours, photos, posts and review replies that help you show up in the map pack.';
+  'Google Business Profile optimization for small businesses in Chester and Richmond, VA. We set up, manage and protect your profile so you show up in the map pack and win the click.';
 
 export const metadata: Metadata = {
   title: 'Google Business Profile Optimization in Chester & Richmond, VA',
@@ -15,14 +15,12 @@ export const metadata: Metadata = {
 };
 
 const items = [
-  ['Categories', 'Your primary category decides which searches you can show up for. Most profiles we see pick one that is too broad, or skip the secondary ones.'],
-  ['Services and products', 'Each service listed in your own words, so Google can match you to more specific searches.'],
-  ['Hours that stay right', "Regular hours, holiday hours and special hours, so nobody drives over to find you closed."],
-  ['Photos', 'Real, recent photos of your work, your team and your place. Profiles with fresh photos tend to get more clicks.'],
-  ['Weekly posts', "Short updates, offers and events that show Google and customers you're active."],
-  ['Reviews and replies', 'A link and QR card that make asking easy, and a thoughtful reply to every review.'],
-  ['Ready for Google\'s Ask button', 'Services, attributes and a clear description, so the AI answers in Maps get your business right.'],
-  ['Protection', "Google profiles can be edited by anyone suggesting changes. We watch for unwanted edits and fix them."],
+  ['Show up for more searches', 'Your profile matched to the searches your customers actually type, not just the obvious one.'],
+  ['Look like the obvious choice', 'A profile that looks active, trusted and current next to the businesses around you.'],
+  ['No more wrong details', 'Hours, holidays and contact details right everywhere, so nobody drives over to find you closed.'],
+  ['More reviews, handled well', 'A steady flow of reviews from happy customers, and a thoughtful reply to every one.'],
+  ["Ready for Google's AI answers", 'When people ask Google about you, the answers they get are right.'],
+  ['Protected', 'Anyone can suggest edits to your profile. We watch for unwanted changes and undo them.'],
 ];
 
 export default function GbpPage() {
@@ -37,7 +35,7 @@ export default function GbpPage() {
       />
       <Container>
         <section className="pb-20">
-          <SectionTitle>What we set up and keep fresh</SectionTitle>
+          <SectionTitle>What you get</SectionTitle>
           <ol className="mt-10 grid gap-x-10 md:grid-cols-2">
             {items.map(([t, d], i) => (
               <li key={t} data-reveal className="flex gap-5 border-t-[1.5px] border-ink py-6">

@@ -131,7 +131,7 @@ export const caseStudies: CaseStudy[] = [
     type: 'Taco truck',
     location: 'Chester, VA',
     url: 'https://rvatacontigo.com',
-    summary: "Our first local SEO client is our own family's taco truck. Every fix is logged with a before and after.",
+    summary: "Our first local SEO client is our own family's taco truck. We're publishing the results as they come in.",
     status: 'in-progress',
   },
 ];
