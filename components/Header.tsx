@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { nav } from '@/lib/site';
+import Logo from '@/components/Logo';
 
 export default function Header() {
   const pathname = usePathname();
@@ -13,8 +14,8 @@ export default function Header() {
   return (
     <header className="relative z-20 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
       <div className="flex items-center justify-between gap-4 py-6">
-        <Link href="/" className="font-display text-[34px] leading-none tracking-[0.01em] no-underline" aria-label="Vera home">
-          Vera
+        <Link href="/" className="no-underline" aria-label="Vera home">
+          <Logo size={48} animate={pathname === '/'} />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-medium md:flex">
           {nav.map((item) => (

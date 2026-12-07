@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  icons: { icon: '/favicon.svg', apple: '/logo.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-icon.png' },
   openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: site.url },
   twitter: { card: 'summary_large_image' },
   alternates: { canonical: '/' },
