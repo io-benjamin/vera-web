@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
 
 /*
  * Client portal theme.
@@ -23,9 +22,10 @@
   --portal-good: #1a6a3c;
   --portal-warn: #9a5b00;
   --portal-bad: #a1221a;
-  --portal-font: 'Inter Tight', system-ui, sans-serif;
-  --portal-font-display: 'Big Shoulders Display', 'Inter Tight', sans-serif;
-  --portal-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Same self-hosted fonts as the marketing site (app/layout.tsx). */
+  --portal-font: var(--font-body), system-ui, sans-serif;
+  --portal-font-display: var(--font-display), var(--font-body), sans-serif;
+  --portal-font-mono: var(--font-mono), ui-monospace, monospace;
   --portal-radius: 0px;
 
   background: var(--portal-bg);
