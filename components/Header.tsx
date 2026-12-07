@@ -1,0 +1,75 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { nav } from '@/lib/site';
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+
+  return (
+    <header className="relative z-20 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
+      <div className="flex items-center justify-between gap-4 py-6">
+        <Link href="/" className="font-display text-[34px] leading-none tracking-[0.01em] no-underline" aria-label="Vera home">
+          Vera
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-medium md:flex">
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} className="nav-link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          {/* Plain <a>: the portal has its own layout and sign-in middleware. */}
+          <a href="/portal" className="nav-link hidden text-[15px] font-medium lg:block">
+            Client login
+          </a>
+          <span className="hidden sm:block">
+            <Link href="/free-website-check" className="btn btn-ink text-[15px]">
+              Free rank check
+            </Link>
+          </span>
+          <button
+            type="button"
+            className="inline-flex min-h-12 min-w-12 items-center justify-center border-[1.5px] border-ink md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t-[1.5px] border-ink pb-6 md:hidden">
+          <ul className="flex flex-col">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setOpen(false)} className="font-display block border-b border-line py-4 text-3xl no-underline">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href="/portal" className="font-display block border-b border-line py-4 text-3xl no-underline">
+                Client login
+              </a>
+            </li>
+            <li className="pt-5">
+              <Link href="/free-website-check" onClick={() => setOpen(false)} className="btn btn-forest w-full">
+                Free rank check
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}

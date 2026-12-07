@@ -1,14 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Vera brand tokens (direction D, Forest & Cream). Change colors here only. */
 :root {
-  --bg: #0a0a0a;
-  --text: #fff;
-  --muted: #666;
-  --accent: #10b981;
+  --cream: #efebdf;
+  --paper: #fbf9f3;
+  --ink: #12301f;
+  --body: #2a3a2e;
+  --muted: #5e6b5f;
+  --forest: #1f7a4a;
+  --forest-dark: #17603a;
+  --mint: #9ed9b4;
+  --line: #dcd6c4;
+  --line-soft: #e6e1d2;
+  --pin: #9aa394;
+  --on-dark: #c9d6cc;
+  --dark-line: #2c4a38;
 }
 
 html {
@@ -16,39 +24,14 @@ html {
 }
 
 body {
-  color: var(--text);
-  background: var(--bg);
-  font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: rgba(16, 185, 129, 0.3);
-  color: white;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Reduce motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
