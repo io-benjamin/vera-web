@@ -1,29 +1,33 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import { Big_Shoulders_Display, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { site } from '@/lib/site';
+import './globals.css';
+
+const display = Big_Shoulders_Display({ subsets: ['latin'], weight: ['700', '900'], variable: '--font-display', display: 'swap' });
+const body = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: "Vera | Websites for Small Business",
-  description: "Professional websites for small businesses. Fast turnaround. Fair prices. No headaches.",
-  keywords: ["web design", "small business website", "web development", "professional website", "affordable website"],
-  icons: {
-    icon: "/favicon.svg",
-    apple: "/logo.svg",
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'Vera | Local SEO and Practical AI for Small Business in Chester & Richmond, VA',
+    template: '%s | Vera',
   },
-  openGraph: {
-    title: "Vera | Websites for Small Business",
-    description: "Professional websites for small businesses. Fast turnaround. Fair prices. No headaches.",
-    type: "website",
-    url: "https://tryvera.dev",
-  },
+  description: site.description,
+  applicationName: site.name,
+  icons: { icon: '/favicon.svg', apple: '/logo.svg' },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: site.url },
+  twitter: { card: 'summary_large_image' },
+  alternates: { canonical: '/' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#efebdf',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

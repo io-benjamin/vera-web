@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vera website (tryvera.dev)
 
-## Getting Started
+Marketing site for Vera: organic local SEO and practical AI for small businesses. Next.js 14 App Router, Tailwind, Supabase.
 
-First, run the development server:
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `lib/site.ts`: business facts, navigation, prices, FAQs and case studies. Edit prices and contact details here.
+- `app/globals.css`: brand colors (Forest & Cream) as CSS variables.
+- `app/(site)/`: the marketing pages, each its own route. `app/(site)/site.css` holds the site's styles.
+- `components/`: header, footer, the animated pieces (`MapClimb`, `ProfileMeter`, `MissedCallDemo`) and forms.
+- `app/api/check`: the free website check (uses `lib/auditor.ts`). `app/api/contact`: the contact form.
+- `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`, `lib/schema.ts`: search setup and structured data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase
 
-## Learn More
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`, then run `supabase-migration.sql` and `supabase/site-migration.sql` in the SQL editor. Without them, the contact form shows the email address instead and the website check still works.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The previous one-page design is kept on the `archive/original-site` branch.

@@ -62,7 +62,7 @@ export interface MobileCheck {
   usesResponsiveImages: boolean;
 }
 
-export async function runAudit(url: string): Promise<AuditResult> {
+export async function runAudit(url: string, opts: { signal?: AbortSignal } = {}): Promise<AuditResult> {
   // Track audit start
   const issues: AuditIssue[] = [];
   
@@ -83,6 +83,7 @@ export async function runAudit(url: string): Promise<AuditResult> {
       headers: {
         'User-Agent': 'Vera-Auditor/1.0 (https://tryvera.dev)',
       },
+      signal: opts.signal,
     });
     loadTimeMs = Date.now() - fetchStart;
     headers = response.headers;

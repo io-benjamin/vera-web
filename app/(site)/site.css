@@ -1,0 +1,61 @@
+/* Marketing site styles. Scoped to the (site) route group so the portal keeps its own look. */
+.site {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+.site ::selection { background: var(--mint); color: var(--ink); }
+.site a:focus-visible, .site button:focus-visible, .site input:focus-visible, .site textarea:focus-visible, .site summary:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 3px;
+}
+
+.font-display { font-family: var(--font-display), Impact, sans-serif; font-weight: 900; text-transform: uppercase; }
+.font-mono { font-family: var(--font-mono), ui-monospace, monospace; }
+
+.text-ink { color: var(--ink); }
+.text-body { color: var(--body); }
+.text-muted { color: var(--muted); }
+.text-forest { color: var(--forest); }
+.text-mint { color: var(--mint); }
+.text-on-dark { color: var(--on-dark); }
+.bg-cream { background: var(--cream); }
+.bg-paper { background: var(--paper); }
+.bg-ink { background: var(--ink); }
+.bg-forest { background: var(--forest); }
+.border-ink { border-color: var(--ink); }
+.border-line { border-color: var(--line); }
+.border-dark-line { border-color: var(--dark-line); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.85rem 1.5rem; font-weight: 600; text-decoration: none;
+  transition: background-color 200ms, color 200ms, transform 200ms;
+}
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: var(--cream); }
+.btn-ink:hover { background: var(--forest); }
+.btn-forest { background: var(--forest); color: #fff; }
+.btn-forest:hover { background: var(--forest-dark); }
+.btn-line { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--cream); }
+
+.link-underline { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.nav-link { text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
+.nav-link:hover, .nav-link[aria-current="page"] { border-bottom-color: var(--forest); }
+
+@keyframes vera-pulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes vera-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes vera-blink { 50% { opacity: 0; } }
+.vera-pin-pulse { transform-box: fill-box; transform-origin: center; animation: vera-pulse 1.8s ease-out infinite; }
+.vera-marquee { animation: vera-marquee 38s linear infinite; }
+.vera-caret { animation: vera-blink 1s steps(1) infinite; }
+
+/* Scroll reveal: content is visible by default; JS adds .reveal-ready to animate it in. */
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
+.reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+
+.prose-vera p { margin: 0 0 1.1em; line-height: 1.65; }
+.prose-vera h2 { font-family: var(--font-display), Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 2.25rem; line-height: 1; margin: 2.2em 0 0.6em; }
+.prose-vera ul { margin: 0 0 1.1em 1.2em; list-style: disc; }
+.prose-vera li { margin: 0.35em 0; line-height: 1.55; }
