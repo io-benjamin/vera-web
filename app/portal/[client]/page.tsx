@@ -43,10 +43,16 @@ export default async function ClientDashboard({ params }: { params: { client: st
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="space-y-6">
           <Card title="Vera Score">
-            <ScoreHero trend={trend} />
-            <div className="mt-6">
-              <ScoreTrend trend={trend} />
-            </div>
+            {data.checks.length === 0 ? (
+              <p className="portal-display text-4xl">Coming soon</p>
+            ) : (
+              <>
+                <ScoreHero trend={trend} />
+                <div className="mt-6">
+                  <ScoreTrend trend={trend} />
+                </div>
+              </>
+            )}
             <p className="mt-2 text-xs text-portal-muted">
               How complete your local search setup is, from 0 to 100: your Google profile, reviews, listings, website and social pages.
             </p>

@@ -105,6 +105,12 @@ export interface ClientSnapshot {
   location: string;
   website: string;
   plan: string;
+  /** Where the client is with Vera. Missing means active. */
+  status?: ClientStatus;
+  phone?: string;
+  /** The person Vera deals with, and the email their portal invite goes to. */
+  contactName?: string;
+  contactEmail?: string;
   /** The month the snapshot reports on, e.g. "2026-12". */
   period: string;
   updatedAt: string;
@@ -126,6 +132,10 @@ export interface ClientSnapshot {
   searchQueries: SearchQueryRow[] | null;
   connections: Connection[];
 }
+
+export type ClientStatus = 'onboarding' | 'active' | 'paused';
+
+export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = { onboarding: 'Onboarding', active: 'Active', paused: 'Paused' };
 
 export interface Connection {
   id: 'search_console' | 'analytics' | 'google_business_profile' | 'website';

@@ -1,5 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
-import { getTeamSnapshot, getViewer } from '@/lib/portal/data';
+import { describeUsers, hasAdminKey } from '@/lib/portal/admin';
+import { getClientMemberIds, getTeamSnapshot, getViewer } from '@/lib/portal/data';
+import { InviteForm } from '../forms';
 import { computeScore, rankFixes, scoreByCategory, scoreTrend } from '@/lib/portal/score';
 import { PortalShell } from '../../_components/shell';
 import { Card, formatDate, formatPeriod } from '../../_components/ui';
@@ -9,7 +11,7 @@ import { ChecksTable, CompetitorsTable, ConnectionsList, FixesTable, RankingsTab
 export const dynamic = 'force-dynamic';
 
 // Internal view: what to fix next, ranked by how much it moves the score per hour.
-export default async function TeamClientPage({ params }: { params: { client: string } }) {
+export default async function TeamClientPage({ params, searchParams }: { params: { client: string }; searchParams: { added?: string } }) {
   const viewer = await getViewer();
   if (!viewer) redirect(`/portal/login?next=/portal/team/${params.client}`);
   if (viewer.role !== 'team') notFound();
@@ -20,6 +22,10 @@ export default async function TeamClientPage({ params }: { params: { client: str
   const fixes = rankFixes(data.checks);
   const potential = Math.min(100, computeScore(data.checks) + fixes.slice(0, 5).reduce((s, f) => s + f.impact, 0));
   const blocked = fixes.filter((f) => f.check.blockedBy);
+  const hasAudit = data.checks.length > 0;
+  const adminKey = hasAdminKey();
+  const memberIds = await getClientMemberIds(viewer, data.slug);
+  const members = adminKey && memberIds.length ? await describeUsers(memberIds) : [];
 
   return (
     <PortalShell
@@ -35,12 +41,65 @@ export default async function TeamClientPage({ params }: { params: { client: str
       </p>
       <h1 className="portal-display mt-2 text-6xl sm:text-7xl">{data.name}</h1>
       <p className="mt-1 text-portal-muted">
-        {data.businessType} · {data.location} · {data.plan} ·{' '}
-        <a href={data.website} className="underline" target="_blank" rel="noreferrer">
-          {data.website.replace(/^https?:\/\//, '')}
-        </a>
+        {[data.businessType, data.location, data.plan, data.phone].filter(Boolean).join(' · ')}
+        {data.website && (
+          <>
+            {' · '}
+            <a href={data.website} className="underline" target="_blank" rel="noreferrer">
+              {data.website.replace(/^https?:\/\//, '')}
+            </a>
+          </>
+        )}
       </p>
 
+      {searchParams.added && (
+        <p className="mt-6 border-l-4 border-portal-accent bg-portal-surface px-5 py-3 text-sm">
+          {data.name} is added. Run the audit to fill in the score, then invite the owner below when you want them to see it.
+        </p>
+      )}
+
+      <div className="mt-6">
+        <Card title="Client logins" aside={<span className="text-xs text-portal-muted">They see the client view only</span>}>
+          {viewer.mode !== 'live' ? (
+            <p className="text-sm text-portal-muted">Invites work on the live portal, not in demo mode.</p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="text-sm">
+                {memberIds.length === 0 ? (
+                  <p className="text-portal-muted">Nobody from {data.name} has a login yet.</p>
+                ) : members.length ? (
+                  <ul className="space-y-2">
+                    {members.map((m) => (
+                      <li key={m.id} className="flex justify-between gap-3 border-b border-portal-line pb-2 last:border-0">
+                        <span>{m.email}</span>
+                        <span className="text-xs text-portal-muted">
+                          {m.lastSignIn ? `Last in ${formatDate(m.lastSignIn.slice(0, 10))}` : m.invitedAt ? `Invited ${formatDate(m.invitedAt.slice(0, 10))}` : 'Never signed in'}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{memberIds.length} login{memberIds.length > 1 ? 's' : ''}.</p>
+                )}
+              </div>
+              <InviteForm
+                slug={data.slug}
+                defaultEmail={data.contactEmail}
+                disabledReason={adminKey ? 'They get an email to choose a password, then land on their dashboard.' : 'Invites need one more setting in Vercel (SUPABASE_SERVICE_ROLE_KEY).'}
+              />
+            </div>
+          )}
+        </Card>
+      </div>
+
+      {!hasAudit ? (
+        <div className="mt-6">
+          <Card title="Vera Score">
+            <p className="portal-display text-4xl">Audit pending</p>
+            <p className="mt-2 text-sm text-portal-muted">The score, fixes and rankings fill in once the first audit is saved.</p>
+          </Card>
+        </div>
+      ) : (
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <Card title="Vera Score">
           <ScoreHero trend={trend} />
@@ -55,7 +114,10 @@ export default async function TeamClientPage({ params }: { params: { client: str
           <ScoreTrend trend={trend} />
         </Card>
       </div>
+      )}
 
+      {hasAudit && (
+      <>
       <div className="mt-6">
         <Card
           title="Fixes ranked by impact"
@@ -84,6 +146,9 @@ export default async function TeamClientPage({ params }: { params: { client: str
           <ChecksTable checks={data.checks} />
         </Card>
       </div>
+
+      </>
+      )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <Card title="Search Console queries">

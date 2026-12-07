@@ -115,3 +115,12 @@ async function loadLatestSnapshot(clientId: string): Promise<ClientView | null> 
     .maybeSingle();
   return (data?.data as ClientView) ?? null;
 }
+
+/** User ids with a login for this client (team only, live mode). */
+export async function getClientMemberIds(viewer: Viewer, slug: string): Promise<string[]> {
+  if (viewer.role !== 'team' || viewer.mode !== 'live') return [];
+  const client = await loadClientRow(slug);
+  if (!client) return [];
+  const { data } = await portalSupabase().from('portal_client_members').select('user_id').eq('client_id', client.id);
+  return (data ?? []).map((r) => r.user_id as string);
+}
