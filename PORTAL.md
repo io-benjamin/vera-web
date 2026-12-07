@@ -39,4 +39,4 @@ it would add; the team list sorts by impact per estimated hour.
 ## Restyling
 
 All portal colors and fonts are CSS variables in `app/portal/portal.css`
-(currently design direction D, "The Climb"), exposed to Tailwind as `portal-*`.
+(design direction D, "The Climb", in the Forest & Cream palette), exposed to Tailwind as `portal-*`.

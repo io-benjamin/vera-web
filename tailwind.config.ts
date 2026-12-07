@@ -18,6 +18,7 @@ const config: Config = {
           surface: "var(--portal-surface)",
           sunken: "var(--portal-sunken)",
           ink: "var(--portal-ink)",
+          body: "var(--portal-body)",
           muted: "var(--portal-muted)",
           line: "var(--portal-line)",
           accent: "var(--portal-accent)",

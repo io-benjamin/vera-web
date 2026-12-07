@@ -8,17 +8,19 @@
  * marketing site, change the values here; the components don't need to change.
  */
 .portal {
-  /* Palette and type follow design direction D, "The Climb". */
-  --portal-bg: #f3f1ec;
-  --portal-surface: #ffffff;
-  --portal-sunken: #ece8de;
-  --portal-ink: #0f0f0f;
-  --portal-muted: #6a655b;
-  --portal-line: #e2ddd1;
-  --portal-border: #0f0f0f;
-  --portal-accent: #e5461a;
+  /* Type follows design direction D, "The Climb"; colors are the Forest & Cream palette Ben picked. */
+  --portal-bg: #efebdf;
+  --portal-surface: #fbf9f3;
+  --portal-sunken: #e6e1d2;
+  --portal-ink: #12301f;
+  --portal-body: #2a3a2e;
+  --portal-accent-on-dark: #9ed9b4;
+  --portal-muted: #5e6b5f;
+  --portal-line: #dcd6c4;
+  --portal-border: #12301f;
+  --portal-accent: #1f7a4a;
   --portal-accent-ink: #ffffff;
-  --portal-good: #1d7a46;
+  --portal-good: #1a6a3c;
   --portal-warn: #9a5b00;
   --portal-bad: #a1221a;
   --portal-font: 'Inter Tight', system-ui, sans-serif;
@@ -27,7 +29,7 @@
   --portal-radius: 0px;
 
   background: var(--portal-bg);
-  color: var(--portal-ink);
+  color: var(--portal-body);
   font-family: var(--portal-font);
   min-height: 100vh;
 }
@@ -44,6 +46,7 @@
 }
 
 .portal .portal-display {
+  color: var(--portal-ink);
   font-family: var(--portal-font-display);
   font-weight: 900;
   text-transform: uppercase;
