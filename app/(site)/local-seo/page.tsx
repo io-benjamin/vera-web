@@ -75,7 +75,10 @@ export default function LocalSeoPage() {
         <section className="flex flex-wrap gap-14 pb-20">
           <div className="min-w-0 flex-[1_1_320px]">
             <SectionTitle>Straight answers</SectionTitle>
-            <p className="mt-5 text-[18px] leading-relaxed text-body">Ask us anything else on a free 30-minute call. See <Link href="/pricing" className="link-underline">plans and pricing</Link>.</p>
+            <p className="mt-5 text-[18px] leading-relaxed text-body">Ask us anything else on a free 30-minute call. See <Link href="/pricing" className="link-underline">plans and pricing</Link>, or read <Link href="/guides/local-seo-cost-richmond" className="link-underline">what local SEO costs</Link>.</p>
+            <p className="mt-5 text-[18px] leading-relaxed text-body">
+              Local SEO in <Link href="/local-seo/chesterfield-va" className="link-underline">Chesterfield &amp; Chester</Link>, <Link href="/local-seo/richmond-va" className="link-underline">Richmond</Link> and <Link href="/local-seo/midlothian-va" className="link-underline">Midlothian</Link>, and for <Link href="/local-seo/restaurants" className="link-underline">restaurants</Link> and <Link href="/local-seo/home-services" className="link-underline">home services</Link>.
+            </p>
           </div>
           <div className="min-w-0 flex-[2_1_560px]">
             <FaqList faqs={seoFaqs} />

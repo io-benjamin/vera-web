@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { guides } from '@/lib/guides';
+import { landings } from '@/lib/landing';
 import { site } from '@/lib/site';
 
 const routes: { path: string; priority: number; freq: 'weekly' | 'monthly' | 'yearly' }[] = [
@@ -14,6 +16,9 @@ const routes: { path: string; priority: number; freq: 'weekly' | 'monthly' | 'ye
   { path: '/about', priority: 0.5, freq: 'yearly' },
   { path: '/contact', priority: 0.6, freq: 'yearly' },
   { path: '/privacy', priority: 0.2, freq: 'yearly' },
+  ...landings.map((l) => ({ path: `/local-seo/${l.slug}`, priority: 0.8, freq: 'monthly' as const })),
+  { path: '/guides', priority: 0.6, freq: 'weekly' },
+  ...guides.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.6, freq: 'monthly' as const })),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
