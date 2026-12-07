@@ -56,6 +56,18 @@ export const footerNav = [
   },
 ];
 
+// Kinds of businesses Vera works with. Used on the homepage and service pages.
+export const industries = [
+  { name: 'Restaurants & food trucks', searches: 'tacos near me · lunch open now' },
+  { name: 'Salons & barbers', searches: 'hair salon near me · fade haircut' },
+  { name: 'Contractors & home services', searches: 'plumber open now · roof repair' },
+  { name: 'Clinics, dentists & vets', searches: 'dentist accepting new patients' },
+  { name: 'Shops & boutiques', searches: 'gift shop near me · florist' },
+  { name: 'Auto repair & detailing', searches: 'oil change near me · brake repair' },
+  { name: 'Gyms & studios', searches: 'yoga class near me · personal trainer' },
+  { name: 'Professional services', searches: 'accountant near me · notary' },
+];
+
 export type Plan = {
   name: string;
   price: string;
@@ -130,7 +142,7 @@ export const caseStudies: CaseStudy[] = [
     type: 'Taco truck',
     location: 'Chester, VA',
     url: 'https://rvatacontigo.com',
-    summary: "Our first local SEO client is our own family's taco truck. Every fix is logged with a before and after.",
+    summary: "Our first local SEO client is our own family's taco truck. We're publishing the results as they come in.",
     status: 'in-progress',
   },
 ];

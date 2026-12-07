@@ -2,7 +2,7 @@
 
 import { useTicker } from './useTicker';
 
-const QUERIES = ['tacos near me', 'birria chester va', 'food truck open now', 'best tacos chester', 'plumber open now', 'nail salon near me'];
+const QUERIES = ['plumber near me', 'hair salon chester va', 'dentist open saturday', 'roof repair midlothian', 'tacos near me', 'auto repair near me'];
 const OUR_RANK = [6, 4, 3, 2, 1, 1];
 const OTHERS = ['Competitor A', 'Competitor B', 'Competitor C', 'Competitor D', 'Competitor E'];
 const STEP_TICKS = 22;

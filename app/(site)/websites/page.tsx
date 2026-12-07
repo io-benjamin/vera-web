@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const built = [
   ['Fast on phones', 'Most local searches happen on a phone. Pages load quickly on a weak signal.'],
-  ['Readable by Google', 'Clear titles, local pages, and the structured data Google uses for hours, menus and services.'],
+  ['Readable by Google', 'Built so Google understands what you do, where you do it and when you are open.'],
   ['Made to convert', 'Call, directions, booking or ordering, one tap from every page.'],
   ['Yours to keep', 'You own the domain and the site. No lock-in.'],
 ];

@@ -5,7 +5,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 const description =
-  'Case study: how Vera is moving Tacontigo, a family taco truck in Chester, VA, up the Google map with organic local SEO. Starting point, every fix, and results as they come in.';
+  'Case study: how Vera is moving Tacontigo, a family taco truck in Chester, VA, up the Google map with organic local SEO. Where they started, what we changed, and results as they come in.';
 
 export const metadata: Metadata = {
   title: 'Case Study: Tacontigo, a Chester, VA Taco Truck',
@@ -18,16 +18,14 @@ export const metadata: Metadata = {
 const baseline = [
   ['4.5★', 'Google rating'],
   ['91', 'Google reviews'],
-  ['Restaurant', 'Primary Google category (too broad)'],
+  ['2', 'Different phone numbers online'],
 ];
 
 const log = [
-  ['Dec 2026', 'Website phone number matched to the Google listing'],
-  ['Dec 2026', 'Hours corrected everywhere: Tue–Sun 11:30 AM–8:30 PM, closed Monday'],
-  ['Dec 2026', 'Page titles rewritten for local searches'],
-  ['Dec 2026', 'Restaurant schema, a sitemap and real 404 pages added'],
-  ['Dec 2026', 'Each page now loads as its own HTML page Google can read'],
-  ['Dec 2026', 'Images cut from about 43 MB to about 12 MB per desktop visit'],
+  ['Dec 2026', 'Contact details and hours made consistent everywhere'],
+  ['Dec 2026', 'Website reworked so Google can read every page'],
+  ['Dec 2026', 'Site made about 3x lighter, so it loads fast on phones'],
+  ['Dec 2026', 'Google profile rebuilt to show up for more searches'],
 ];
 
 const goals = [
@@ -63,7 +61,7 @@ export default function TacontigoCase() {
         </h1>
         <p className="mt-7 max-w-[36em] text-[20px] leading-relaxed text-body">
           Tacontigo is our family&apos;s taco truck on US-1 in Chester. Great food, loyal regulars, and a Google presence that
-          wasn&apos;t pulling its weight. It&apos;s Vera&apos;s first client, and we&apos;re publishing every step.{' '}
+          wasn&apos;t pulling its weight. It&apos;s Vera&apos;s first client, and we&apos;re publishing the results.{' '}
           <a href="https://rvatacontigo.com" target="_blank" rel="noopener noreferrer" className="link-underline">Visit their site<span className="sr-only"> (opens in a new tab)</span></a>.
         </p>
       </Container>
@@ -84,7 +82,7 @@ export default function TacontigoCase() {
 
       <Container>
         <section className="flex flex-wrap gap-14 py-20">
-          <SectionTitle className="flex-[1_1_320px]">Change log</SectionTitle>
+          <SectionTitle className="flex-[1_1_320px]">What we did</SectionTitle>
           <ol className="min-w-0 flex-[2_1_560px]">
             {log.map(([when, what], i) => (
               <li key={what} data-reveal className={`flex gap-6 border-t-[1.5px] border-ink py-5 ${i === log.length - 1 ? 'border-b-[1.5px]' : ''}`}>

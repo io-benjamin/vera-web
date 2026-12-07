@@ -4,7 +4,7 @@ import { Container, CtaBand, Eyebrow } from '@/components/Blocks';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 
-const description = 'Free website check for small businesses: see your score for speed, mobile, security and on-page SEO in seconds, with a plain-English fix list.';
+const description = 'Free website check for small businesses: get a score for speed, mobile, security and on-page SEO in seconds, and see how many issues are holding you back.';
 
 export const metadata: Metadata = {
   title: 'Free Website Check for Small Businesses',
@@ -27,7 +27,7 @@ export default function FreeCheckPage() {
           </h1>
           <p className="mt-7 max-w-[28em] text-[20px] leading-relaxed text-body">
             Enter your site and we&apos;ll check what Google and your customers run into first: speed, mobile, security, titles,
-            descriptions and headings. You get a score and a plain-English fix list.
+            descriptions and headings. You get a score and a count of what&apos;s wrong. We&apos;ll email you the full report.
           </p>
         </div>
         <WebsiteCheck />

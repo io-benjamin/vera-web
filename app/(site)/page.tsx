@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import MapClimb from '@/components/MapClimb';
+import MorphWord from '@/components/MorphWord';
 import { Container, CtaBand, Eyebrow, Marquee } from '@/components/Blocks';
-import { site } from '@/lib/site';
+import { industries, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'Vera | Local SEO and Practical AI for Small Business in Chester & Richmond, VA' },
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const searches = ['plumber open now', 'birria near me', 'nail salon chester va', 'roof repair midlothian', 'dentist accepting new patients', 'food truck tonight'];
+const searches = ['plumber open now', 'hair salon near me', 'roof repair midlothian', 'dentist accepting new patients', 'auto repair chester va', 'dog groomer near me', 'tacos near me', 'yoga class richmond'];
+
+// The first word is what Google and screen readers see; the rest cycle in the hero.
+const HERO_WORDS = ['you', 'a plumber', 'a dentist', 'a barber', 'tacos', 'a roofer', 'a mechanic', 'a florist', 'a lawyer'];
 
 export default function Home() {
   return (
@@ -21,12 +25,14 @@ export default function Home() {
             <span className="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
             Local SEO and practical AI · Chester &amp; Richmond, VA
           </Eyebrow>
-          <h1 className="font-display mt-5 text-[clamp(60px,8.6vw,132px)] leading-[0.86]">
+          <h1 className="font-display mt-5 text-[clamp(56px,5.6vw,84px)] leading-[0.88]">
             Someone nearby
             <br />
             is searching
             <br />
-            for you <span className="text-forest">right now.</span>
+            for <MorphWord words={HERO_WORDS} className="text-forest" />
+            <br />
+            right now.
           </h1>
           <p className="mt-7 max-w-[28em] text-[20px] leading-relaxed text-body sm:text-[21px]">
             Vera moves small businesses up the Google map, one fix at a time, without ads. Then we put AI on the calls and
@@ -68,31 +74,41 @@ export default function Home() {
       </Container>
 
       <section className="bg-ink py-20 text-[var(--cream)]">
-        <Container className="flex flex-wrap items-center gap-12">
-          <div data-reveal className="min-w-0 flex-[1_1_420px]">
-            <div className="font-mono text-[13px] text-mint">Case study #1 · in progress</div>
-            <h2 className="font-display mt-3 text-[clamp(44px,5vw,72px)] leading-[0.9]">We start with family</h2>
-            <p className="mt-5 max-w-[32em] text-[19px] leading-relaxed text-on-dark">
-              Our first client is our own family&apos;s taco truck in Chester. Every fix is logged with the date, the before and
-              the after, so you can see exactly what you&apos;d be paying for.
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 data-reveal className="font-display text-[clamp(44px,5vw,72px)] leading-[0.9]">
+              If people search for it,
+              <br />
+              <span className="text-mint">we can help them find you.</span>
+            </h2>
+            <p data-reveal className="max-w-[26em] text-[18px] leading-relaxed text-on-dark">
+              The same playbook works for any business with customers nearby. Only the searches change.
             </p>
-            <Link href="/work/tacontigo" className="btn mt-7 bg-[var(--cream)] text-ink hover:bg-[var(--mint)]">Follow the Tacontigo climb</Link>
           </div>
-          <ol data-reveal className="min-w-0 flex-[1_1_420px] border-t-[1.5px] border-dark-line">
+          <ul className="mt-12 grid border-t-[1.5px] border-dark-line sm:grid-cols-2 lg:grid-cols-4">
+            {industries.map((ind) => (
+              <li key={ind.name} data-reveal className="border-b-[1.5px] border-dark-line py-6 sm:pr-6">
+                <span className="font-display block text-[26px] leading-none">{ind.name}</span>
+                <span className="font-mono mt-2 block text-[12px] text-mint">{ind.searches}</span>
+              </li>
+            ))}
+          </ul>
+          <ol className="mt-14 grid gap-6 md:grid-cols-3">
             {[
-              ['Audit', 'Where you rank today, next to 3 competitors.'],
-              ['Fix', 'Profile, listings and site, fastest wins first.'],
-              ['Report', 'One page a month: calls, map position, reviews.'],
+              ['Audit', 'Where you rank today for the searches that matter, next to 3 competitors.'],
+              ['Fix', "We handle the fixes, fastest wins first. You don't lift a finger."],
+              ['Report', 'One page a month: calls, map position and reviews against where you started.'],
             ].map(([t, d], i) => (
-              <li key={t} className="flex gap-5 border-b-[1.5px] border-dark-line py-5">
-                <span className="font-display w-10 text-[34px] text-mint">{i + 1}</span>
+              <li key={t} data-reveal className="flex gap-5">
+                <span className="font-display w-10 text-[40px] leading-none text-mint">{i + 1}</span>
                 <span>
-                  <span className="font-display block text-[28px]">{t}</span>
-                  <span className="text-[17px] text-on-dark">{d}</span>
+                  <span className="font-display block text-[30px] leading-none">{t}</span>
+                  <span className="mt-2 block text-[17px] text-on-dark">{d}</span>
                 </span>
               </li>
             ))}
           </ol>
+          <Link href="/work" className="btn mt-12 bg-[var(--cream)] text-ink hover:bg-[var(--mint)]">See our work</Link>
         </Container>
       </section>
 
