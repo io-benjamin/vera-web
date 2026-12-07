@@ -18,24 +18,34 @@ export async function POST(req: Request) {
   const url = typeof body.url === 'string' ? await normalizePublicUrl(body.url) : null;
   if (!url) return NextResponse.json({ error: "That doesn't look like a public website address." }, { status: 400 });
   const email = typeof body.email === 'string' && EMAIL_RE.test(body.email.trim()) ? body.email.trim().slice(0, 200) : null;
+  if (!email) return NextResponse.json({ error: 'Enter your email so we can send you the full report.' }, { status: 400 });
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
     const result = await runAudit(url.toString(), { signal: controller.signal });
-    if (email && supabase) {
-      // Saved as a lead; a failure here shouldn't block the visitor's results.
-      await supabase.from('audit_requests').insert([{ email, website: url.toString() }]).then(() => undefined, () => undefined);
+    const counts = { critical: 0, warning: 0, info: 0 };
+    for (const i of result.issues) counts[i.severity] += 1;
+    let saved = false;
+    if (supabase) {
+      // The full findings stay with Vera; visitors only see the score and counts.
+      // Falls back to the basic lead row if the score/details columns haven't been added yet.
+      const lead = { email, website: url.toString() };
+      const details = { ...lead, score: result.score, issue_count: result.issues.length, details: result };
+      const first = await supabase.from('audit_requests').insert([details]).then((r) => r, () => ({ error: true }));
+      if (!first.error) saved = true;
+      else {
+        const second = await supabase.from('audit_requests').insert([lead]).then((r) => r, () => ({ error: true }));
+        saved = !second.error;
+      }
     }
+    // Deliberately no issue titles or fixes here: the detailed report is something Vera walks clients through.
     return NextResponse.json({
       url: result.url,
       score: result.score,
-      loadTimeMs: result.performance.loadTimeMs,
-      https: result.security.https,
-      mobile: result.mobile.hasViewport,
-      title: result.meta.title,
-      issues: result.issues.slice(0, 12).map((i) => ({ severity: i.severity, title: i.title, description: i.description, recommendation: i.recommendation })),
-      saved: Boolean(email && supabase),
+      issueCount: result.issues.length,
+      counts,
+      saved,
     });
   } finally {
     clearTimeout(timer);

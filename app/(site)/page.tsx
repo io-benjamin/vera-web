@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import MapClimb from '@/components/MapClimb';
+import MorphWord from '@/components/MorphWord';
 import { Container, CtaBand, Eyebrow, Marquee } from '@/components/Blocks';
 import { industries, site } from '@/lib/site';
 
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
 
 const searches = ['plumber open now', 'hair salon near me', 'roof repair midlothian', 'dentist accepting new patients', 'auto repair chester va', 'dog groomer near me', 'tacos near me', 'yoga class richmond'];
 
+// The first word is what Google and screen readers see; the rest cycle in the hero.
+const HERO_WORDS = ['you', 'a plumber', 'a dentist', 'a barber', 'tacos', 'a roofer', 'a mechanic', 'a florist', 'a lawyer'];
+
 export default function Home() {
   return (
     <>
@@ -21,12 +25,14 @@ export default function Home() {
             <span className="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
             Local SEO and practical AI · Chester &amp; Richmond, VA
           </Eyebrow>
-          <h1 className="font-display mt-5 text-[clamp(60px,8.6vw,132px)] leading-[0.86]">
+          <h1 className="font-display mt-5 text-[clamp(56px,5.6vw,84px)] leading-[0.88]">
             Someone nearby
             <br />
             is searching
             <br />
-            for you <span className="text-forest">right now.</span>
+            for <MorphWord words={HERO_WORDS} className="text-forest" />
+            <br />
+            right now.
           </h1>
           <p className="mt-7 max-w-[28em] text-[20px] leading-relaxed text-body sm:text-[21px]">
             Vera moves small businesses up the Google map, one fix at a time, without ads. Then we put AI on the calls and

@@ -22,3 +22,8 @@ CREATE POLICY "Authenticated users can read" ON contact_requests
   FOR SELECT TO authenticated USING (true);
 
 CREATE INDEX IF NOT EXISTS idx_contact_requests_created_at ON contact_requests(created_at DESC);
+
+-- Free website check: keep the full findings with the lead (visitors only see the score).
+ALTER TABLE audit_requests ADD COLUMN IF NOT EXISTS score INT;
+ALTER TABLE audit_requests ADD COLUMN IF NOT EXISTS issue_count INT;
+ALTER TABLE audit_requests ADD COLUMN IF NOT EXISTS details JSONB;

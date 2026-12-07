@@ -59,3 +59,8 @@
 .prose-vera h2 { font-family: var(--font-display), Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 2.25rem; line-height: 1; margin: 2.2em 0 0.6em; }
 .prose-vera ul { margin: 0 0 1.1em 1.2em; list-style: disc; }
 .prose-vera li { margin: 0.35em 0; line-height: 1.55; }
+
+/* Morphing headline word (components/MorphWord.tsx) */
+.morph-word { position: relative; display: inline-block; white-space: nowrap; }
+.morph-word-inner { display: inline-grid; }
+.morph-word-inner > span { grid-area: 1 / 1; white-space: nowrap; }

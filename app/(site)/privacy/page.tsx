@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <p>When you use the contact form or the free website check, we receive what you type: your name, email, business details, message and website address. The website check also reads the public page at the address you enter.</p>
         <h2>How we use it</h2>
         <ul>
-          <li>To reply to you and run the check you asked for.</li>
+          <li>To reply to you and run the check you asked for. When you run the website check, we keep the results with your email and may email you about them.</li>
           <li>To keep a record of requests so we can follow up.</li>
         </ul>
         <p>We don&apos;t sell your information or share it with advertisers.</p>
