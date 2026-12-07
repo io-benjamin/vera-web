@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/*
+ * Client portal theme.
+ *
+ * Every portal color and font comes from these variables (exposed to Tailwind
+ * as `portal-*` in tailwind.config.ts). To restyle the portal to match the new
+ * marketing site, change the values here; the components don't need to change.
+ */
+.portal {
+  /* Palette and type follow design direction D, "The Climb". */
+  --portal-bg: #f3f1ec;
+  --portal-surface: #ffffff;
+  --portal-sunken: #ece8de;
+  --portal-ink: #0f0f0f;
+  --portal-muted: #6a655b;
+  --portal-line: #e2ddd1;
+  --portal-border: #0f0f0f;
+  --portal-accent: #e5461a;
+  --portal-accent-ink: #ffffff;
+  --portal-good: #1d7a46;
+  --portal-warn: #9a5b00;
+  --portal-bad: #a1221a;
+  --portal-font: 'Inter Tight', system-ui, sans-serif;
+  --portal-font-display: 'Big Shoulders Display', 'Inter Tight', sans-serif;
+  --portal-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --portal-radius: 0px;
+
+  background: var(--portal-bg);
+  color: var(--portal-ink);
+  font-family: var(--portal-font);
+  min-height: 100vh;
+}
+
+.portal ::selection {
+  background: color-mix(in srgb, var(--portal-accent) 25%, transparent);
+  color: var(--portal-ink);
+}
+
+.portal .portal-card {
+  background: var(--portal-surface);
+  border: 1.5px solid var(--portal-border);
+  border-radius: var(--portal-radius);
+}
+
+.portal .portal-display {
+  font-family: var(--portal-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
+}
+
+.portal .portal-mono {
+  font-family: var(--portal-font-mono);
+}
+
+.portal .portal-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .portal {
+    background: #fff;
+  }
+  .portal .portal-noprint {
+    display: none !important;
+  }
+}
+
+/* Tinted backgrounds from the status colors (Tailwind's /opacity modifier
+   doesn't work on CSS-variable colors). */
+.portal .portal-tint-warn { background: color-mix(in srgb, var(--portal-warn) 14%, transparent); }
+.portal .portal-tint-good { background: color-mix(in srgb, var(--portal-good) 14%, transparent); }
+.portal .portal-tint-bad { background: color-mix(in srgb, var(--portal-bad) 14%, transparent); }
+.portal .portal-tint-accent { background: color-mix(in srgb, var(--portal-accent) 12%, transparent); }

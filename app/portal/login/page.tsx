@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import { isPortalDemo } from '@/lib/portal/supabase-server';
+import { LoginForm } from './login-form';
+
+export const metadata = { title: 'Sign in' };
+export const dynamic = 'force-dynamic';
+
+export default function LoginPage({ searchParams }: { searchParams: { next?: string; error?: string } }) {
+  const demo = isPortalDemo();
+  return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-16">
+      <p className="portal-display text-4xl">Vera</p>
+      <h1 className="portal-display mt-6 text-6xl">Sign in to your dashboard</h1>
+      <p className="mt-3 text-portal-muted">See your Vera Score, where you rank on Google, your reviews and what we did this month.</p>
+      <div className="portal-card mt-8 p-6">
+        {demo ? (
+          <p className="text-sm">
+            The portal is in demo mode, so there is no login yet.{' '}
+            <Link href="/portal" className="font-semibold underline">
+              Open the demo dashboard
+            </Link>
+            .
+          </p>
+        ) : (
+          <LoginForm next={searchParams.next} linkError={searchParams.error === 'link'} />
+        )}
+      </div>
+      <p className="mt-6 text-xs text-portal-muted">Accounts are set up by Vera. Need access? Email hello@tryvera.dev.</p>
+    </main>
+  );
+}
