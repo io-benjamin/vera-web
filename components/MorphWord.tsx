@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-const MORPH_MS = 900;
+const MORPH_MS = 1100;
 const HOLD_MS = 2600;
 
 // Gooey morph between words: the old word blurs out while the new one blurs in, and an SVG

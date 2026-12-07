@@ -51,7 +51,7 @@ export function CtaBand({ title, href, label }: { title: React.ReactNode; href: 
   return (
     <Container>
       <section data-reveal className="flex flex-wrap items-end justify-between gap-8 border-t border-line pb-28 pt-20">
-        <h2 className="font-display flex-[1_1_520px] text-[clamp(36px,4vw,52px)] leading-[0.95]">{title}</h2>
+        <h2 className="font-display flex-[1_1_520px] text-[clamp(40px,5vw,72px)] leading-[0.9]">{title}</h2>
         <Link href={href} className="btn btn-forest px-7 py-5 text-[18px]">
           {label}
         </Link>
@@ -61,10 +61,10 @@ export function CtaBand({ title, href, label }: { title: React.ReactNode; href: 
 }
 
 export function Marquee({ items }: { items: string[] }) {
-  const text = items.join('   ·   ') + '   ·   ';
+  const text = items.join(' ✕ ') + ' ✕ ';
   return (
-    <div className="overflow-hidden whitespace-nowrap border-y border-line py-5 text-muted" aria-hidden="true">
-      <div className="vera-marquee font-mono inline-block text-[15px] tracking-[0.04em]">
+    <div className="overflow-hidden whitespace-nowrap bg-ink py-3.5 text-[var(--cream)]" aria-hidden="true">
+      <div className="vera-marquee font-display inline-block text-[24px] font-bold tracking-[0.03em] sm:text-[26px]">
         {text}
         {text}
       </div>
