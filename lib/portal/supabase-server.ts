@@ -1,16 +1,25 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 
+export function isPortalConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+}
+
 /**
- * The portal runs in demo mode (sample data, no login) until Supabase is
- * configured, or when PORTAL_DEMO=1 is set for previews.
+ * Demo mode (sample data, no login) runs when PORTAL_DEMO=1, or when Supabase
+ * isn't configured on a preview deploy or in local dev. The sample includes
+ * real client details and internal notes, so it never runs on the production
+ * site unless PORTAL_DEMO=1 is set on purpose.
  */
 export function isPortalDemo(): boolean {
-  return (
-    process.env.PORTAL_DEMO === '1' ||
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
+  if (process.env.PORTAL_DEMO === '1') return true;
+  if (isPortalConfigured()) return false;
+  return process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development';
+}
+
+/** Production without Supabase: the portal shows a "being set up" notice and no data. */
+export function isPortalUnavailable(): boolean {
+  return !isPortalDemo() && !isPortalConfigured();
 }
 
 /** Supabase client bound to the signed-in user's session cookies (server components, route handlers). */

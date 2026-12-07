@@ -1,7 +1,7 @@
 import 'server-only';
 import type { ClientSnapshot } from './types';
 import { tacontigo } from './sample/tacontigo';
-import { isPortalDemo, portalSupabase } from './supabase-server';
+import { isPortalDemo, isPortalUnavailable, portalSupabase } from './supabase-server';
 
 export type Viewer =
   | { mode: 'demo'; role: 'team'; email: null; clientSlugs: string[] }
@@ -16,6 +16,7 @@ export type ClientView = Omit<ClientSnapshot, InternalField>;
 
 /** Who is looking, or null when nobody is signed in (live mode only). */
 export async function getViewer(): Promise<Viewer | null> {
+  if (isPortalUnavailable()) return null;
   if (isPortalDemo()) {
     return { mode: 'demo', role: 'team', email: null, clientSlugs: SAMPLE_CLIENTS.map((c) => c.slug) };
   }
