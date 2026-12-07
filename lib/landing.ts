@@ -52,10 +52,10 @@ export const landings: Landing[] = [
       },
     ],
     firstSteps: [
-      ['Check your pin', 'Where you show up today for your 5 to 10 most important searches, from your own corner of the county.'],
-      ['Fix the profile', 'Categories, services, hours and service areas set to match how Chesterfield people search.'],
-      ['Match every listing', 'Same name, address and phone on Google, Apple, Bing, Yelp, Facebook and the directories that matter.'],
-      ['Ask for reviews', 'A short link and a QR card for the counter, truck or invoice, and a reply to every review.'],
+      ['A clear starting point', 'Where you show up today for the searches that bring you customers, from your own corner of the county, next to your top competitors.'],
+      ['A listing that wins the click', 'Your Google listing set up so the right Chesterfield searches find you and the people who see it call.'],
+      ['Consistent everywhere', 'Your business shown the same way across Google, Apple, Bing, Yelp and the directories that matter, so Google trusts it.'],
+      ['More reviews, handled', 'A steady stream of honest reviews, and a reply to every one, without adding work to your day.'],
     ],
     faqs: [
       { q: 'Do you meet in person?', a: "Yes. We're in Chester and happy to come to you anywhere in Chesterfield County, Colonial Heights or Petersburg." },
@@ -90,10 +90,10 @@ export const landings: Landing[] = [
       },
     ],
     firstSteps: [
-      ['Map your neighborhoods', 'Where your customers come from, and where you rank from each of those places today.'],
-      ['Fix what Google reads first', 'Profile categories, services, photos and hours, then listings across the web.'],
-      ['Build local pages', 'Pages on your site for your services and the parts of Richmond you serve, written for people, not robots.'],
-      ['Earn reviews and links', 'A steady review habit, and mentions from Richmond groups, partners and events you are already part of.'],
+      ['Your neighborhoods, mapped', 'Where your customers come from, and where you show up from each of those places today.'],
+      ['A listing that competes', 'Your Google listing and your listings across the web brought up to what crowded Richmond categories demand.'],
+      ['A website that ranks', 'Pages for your services and the parts of Richmond you serve, written for people, not robots.'],
+      ['Reputation that compounds', 'A steady stream of honest reviews and local mentions that keep you near the top.'],
     ],
     faqs: [
       { q: 'Can you get me to #1 in all of Richmond?', a: "No one honest can promise that, because the map changes with where each person searches. We'll show you where you can realistically win first and build out from there." },
@@ -128,13 +128,13 @@ export const landings: Landing[] = [
       },
     ],
     firstSteps: [
-      ['Check your service area', 'Make sure Google knows every neighborhood you serve, and that it matches your site.'],
-      ['Fix the profile', 'Categories, services, photos and hours that match what Midlothian people search.'],
-      ['Write service pages', 'One clear page per main service, so you can show up for the specific job, not just your trade.'],
-      ['Grow reviews', 'A link and a card for every finished job, and a reply to every review within two days.'],
+      ['Every neighborhood covered', 'Google knows exactly where you work, so you show up across the areas you serve.'],
+      ['A listing that wins the click', 'Your Google listing set up to match what Midlothian customers search for and compare.'],
+      ['A page for each job', 'So you show up for the specific work people need, not just your trade.'],
+      ['More reviews, handled', 'Honest reviews after every finished job, and a reply to every one within two days.'],
     ],
     faqs: [
-      { q: "I don't have a storefront. Can I still show up on the map?", a: "Yes. Google lets service businesses hide their address and list the areas they serve. We set that up correctly, which a lot of profiles get wrong." },
+      { q: "I don't have a storefront. Can I still show up on the map?", a: "Yes. Service businesses can show up across the areas they serve without a public address. We set that up correctly, which a lot of listings get wrong." },
       { q: 'Is Midlothian part of your regular area?', a: "Yes. We're in nearby Chester and work across Chesterfield County." },
     ],
   },
@@ -156,19 +156,19 @@ export const landings: Landing[] = [
         body: 'Most people choose where to eat from the Google profile: photos, hours, menu, price and the latest reviews. If the hours are wrong or the menu is missing, they pick the next pin. We keep all of it current, including holiday hours.',
       },
       {
-        heading: 'Categories decide what you show up for',
-        body: "A taco truck listed only as \"Restaurant\" misses \"taco restaurant\", \"Mexican restaurant\" and \"caterer\" searches. Choosing the right primary and secondary categories is often the single fastest win we find.",
+        heading: 'Small details decide what you show up for',
+        body: "Two restaurants with the same food can show up for completely different searches because of how their listings are set up. Getting those details right is often the fastest win we find.",
       },
       {
         heading: "We're doing it for our own family",
-        body: "Tacontigo, our family's taco truck in Chester, is our first case study. We fixed its categories, hours, phone number, menu link and website in the first week, and we publish the results every month.",
+        body: "Tacontigo, our family's taco truck in Chester, is our first case study. We fixed what was holding it back in the first week, and we publish the results every month.",
       },
     ],
     firstSteps: [
-      ['Fix categories and hours', 'The right food categories, regular and holiday hours, and the same phone number everywhere.'],
-      ['Connect your menu', 'Your online ordering menu linked to Google so dishes and prices show on your profile.'],
-      ['Photos every week', 'Real dishes, the truck or dining room, and the crew. Fresh photos keep people clicking.'],
-      ['Review habit', 'A QR card at the window or on the receipt, and a reply to every review in your own voice.'],
+      ['Always right', 'Hours, holiday hours, phone and menu correct everywhere hungry people look.'],
+      ['Found for what you cook', 'Show up for the dishes and kinds of food people search for, not just your name.'],
+      ['A listing that looks delicious', 'Fresh photos of your food and your place, kept current every week.'],
+      ['Reviews that keep coming', 'More honest reviews from happy customers, and a reply to every one in your voice.'],
     ],
     faqs: [
       { q: 'Does a food truck really need SEO?', a: "If people search for you by food type or by town, yes. Even a truck that parks in one spot gets found on the map, and catering searches are worth a lot." },
@@ -194,7 +194,7 @@ export const landings: Landing[] = [
       },
       {
         heading: 'Service areas, set up right',
-        body: "Most home service businesses run from a home address. Google lets you hide it and list the areas you serve instead. Getting this wrong is one of the most common reasons good crews don't show up on the map.",
+        body: "Most home service businesses run from a home address, and Google treats them differently from storefronts. Getting that setup wrong is one of the most common reasons good crews don't show up on the map.",
       },
       {
         heading: 'Photos of real jobs win',
@@ -202,10 +202,10 @@ export const landings: Landing[] = [
       },
     ],
     firstSteps: [
-      ['Pick the jobs you want', 'Which services pay best, and where you rank for each one today.'],
-      ['Fix the profile and service area', 'Categories, services, hidden address and service areas set correctly.'],
-      ['One page per service', 'A clear page on your site for each main job, so Google can match specific searches.'],
-      ['Reviews after every job', 'A text with your review link when the job is done, and a reply to every review.'],
+      ['The jobs you want', 'We focus on the services that pay best and track where you rank for each.'],
+      ['Found across your whole area', 'Show up on the map in every town you serve, even without a storefront.'],
+      ['A page for each job', 'So Google can match you to the specific work people search for.'],
+      ['Reviews after every job', 'Honest reviews that keep coming, with a reply to every one.'],
     ],
     faqs: [
       { q: 'Do you work with Angi, Thumbtack or HomeAdvisor?', a: "We don't run those for you. Many of our clients keep them while their own Google profile grows, then cut back once the free calls are coming in." },

@@ -60,7 +60,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
 
       <Container>
         <section className="py-20">
-          <SectionTitle>What we&apos;d do first</SectionTitle>
+          <SectionTitle>What you get</SectionTitle>
           <ol className="mt-10 grid gap-x-10 md:grid-cols-2">
             {l.firstSteps.map(([t, d], i) => (
               <li key={t} data-reveal className="flex gap-5 border-t-[1.5px] border-ink py-6">
