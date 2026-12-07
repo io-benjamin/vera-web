@@ -78,7 +78,7 @@ export type Plan = {
   features?: string[];
 };
 
-// SEO prices come from the draft business-setup doc (not final). AI prices are still to be decided.
+// SEO prices come from the draft business-setup doc. AI prices set by Ben 12/7: setup fee + monthly retainer.
 export const pricing: Record<'seo' | 'ai' | 'web', { label: string; plans: Plan[] }> = {
   seo: {
     label: 'Get found',
@@ -93,9 +93,9 @@ export const pricing: Record<'seo' | 'ai' | 'web', { label: string; plans: Plan[
     label: 'Get time back',
     plans: [
       { name: 'Discovery', price: 'Free', per: '30 min', kind: 'Start', desc: 'We find the jobs eating your week and pick one to automate first.' },
-      { name: 'Single job', price: '[$]', per: 'setup', kind: 'Setup', desc: 'One AI job set up and tuned, like missed-call text-back.' },
-      { name: 'Front desk', price: '[$]', per: '/ month', kind: 'Monthly', desc: 'Calls, reviews and questions handled, with you approving anything new.' },
-      { name: 'Custom', price: "Let's talk", per: '', kind: 'Monthly', desc: 'Quotes, bookings and follow-ups wired into the tools you already use.' },
+      { name: 'Single job', price: '$450', per: 'setup + $79 / month', kind: 'Setup + monthly', desc: 'One AI job, like missed-call text-back or drafted review replies, set up, tuned and looked after.' },
+      { name: 'Front desk', price: '$750', per: 'setup + $249 / month', kind: 'Setup + monthly', desc: 'Missed calls, texts, review replies and common questions handled, with you approving anything new.' },
+      { name: 'Custom', price: 'From $2,000', per: 'setup, monthly quoted per project', kind: 'Setup + monthly', desc: 'Quotes, bookings and follow-ups wired into the tools you already use.' },
     ],
   },
   web: {
