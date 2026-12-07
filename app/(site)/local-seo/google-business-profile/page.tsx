@@ -21,7 +21,7 @@ const items = [
   ['Photos', 'Real, recent photos of your work, your team and your place. Profiles with fresh photos tend to get more clicks.'],
   ['Weekly posts', "Short updates, offers and events that show Google and customers you're active."],
   ['Reviews and replies', 'A link and QR card that make asking easy, and a thoughtful reply to every review.'],
-  ['Questions and answers', 'Common questions answered on the profile before people have to call.'],
+  ['Ready for Google\'s Ask button', 'Services, attributes and a clear description, so the AI answers in Maps get your business right.'],
   ['Protection', "Google profiles can be edited by anyone suggesting changes. We watch for unwanted edits and fix them."],
 ];
 
