@@ -44,6 +44,17 @@ export const footerNav = [
       { href: '/privacy', label: 'Privacy' },
     ],
   },
+  {
+    title: 'Areas & guides',
+    links: [
+      { href: '/local-seo/chesterfield-va', label: 'Chesterfield & Chester' },
+      { href: '/local-seo/richmond-va', label: 'Richmond' },
+      { href: '/local-seo/midlothian-va', label: 'Midlothian' },
+      { href: '/local-seo/restaurants', label: 'Restaurants & food trucks' },
+      { href: '/local-seo/home-services', label: 'Home services' },
+      { href: '/guides', label: 'Guides' },
+    ],
+  },
 ];
 
 // Kinds of businesses Vera works with. Used on the homepage and service pages.
