@@ -44,7 +44,7 @@ export default function WebsitesPage() {
           </div>
         </section>
         <section className="pb-20">
-          <SectionTitle>Sites we&apos;ve built</SectionTitle>
+          <SectionTitle>A site weSites we&apos;ve builtapos;ve built</SectionTitle>
           <ul className="mt-8">
             {pastWork.map((w) => (
               <li key={w.name} data-reveal className="flex flex-wrap items-baseline justify-between gap-4 border-t-[1.5px] border-ink py-6 last:border-b-[1.5px]">

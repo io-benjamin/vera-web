@@ -125,7 +125,5 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const pastWork = [
-  { name: 'Nimpro Electrical', type: 'Website', url: 'https://nimproelectrical.com', desc: 'Services website for an electrical contractor.' },
   { name: 'RVA Tacontigo', type: 'Website', url: 'https://rvatacontigo.com', desc: 'Taco truck site with menu, hours and catering.' },
-  { name: 'Financially Cooked', type: 'Web app', url: 'https://financiallycooked.com', desc: 'A viral money calculator with over 1,100 submissions.' },
 ];
