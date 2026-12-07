@@ -50,8 +50,8 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 export function CtaBand({ title, href, label }: { title: React.ReactNode; href: string; label: string }) {
   return (
     <Container>
-      <section data-reveal className="flex flex-wrap items-end justify-between gap-8 border-t-[1.5px] border-ink pb-24 pt-16">
-        <h2 className="font-display flex-[1_1_520px] text-[clamp(44px,6vw,88px)] leading-[0.88]">{title}</h2>
+      <section data-reveal className="flex flex-wrap items-end justify-between gap-8 border-t border-line pb-28 pt-20">
+        <h2 className="font-display flex-[1_1_520px] text-[clamp(36px,4vw,52px)] leading-[0.95]">{title}</h2>
         <Link href={href} className="btn btn-forest px-7 py-5 text-[18px]">
           {label}
         </Link>
@@ -61,10 +61,10 @@ export function CtaBand({ title, href, label }: { title: React.ReactNode; href: 
 }
 
 export function Marquee({ items }: { items: string[] }) {
-  const text = items.join(' ✕ ') + ' ✕ ';
+  const text = items.join('   ·   ') + '   ·   ';
   return (
-    <div className="overflow-hidden whitespace-nowrap border-y-[1.5px] border-ink bg-ink py-4 text-[var(--cream)]" aria-hidden="true">
-      <div className="vera-marquee font-display inline-block text-[30px] font-bold tracking-[0.02em] sm:text-[34px]">
+    <div className="overflow-hidden whitespace-nowrap border-y border-line py-5 text-muted" aria-hidden="true">
+      <div className="vera-marquee font-mono inline-block text-[15px] tracking-[0.04em]">
         {text}
         {text}
       </div>
