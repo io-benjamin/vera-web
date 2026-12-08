@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// The first phrase is what Google and screen readers see; the rest cycle in the hero.
-const HERO_WORDS = ['looking for you', 'calling you', 'texting you', 'ready to book', 'waiting on you'];
+// The first word is what Google and screen readers see; the rest cycle in the hero.
+const HERO_WORDS = ['you', 'a plumber', 'a dentist', 'a barber', 'tacos', 'a roofer', 'a mechanic', 'a florist', 'a lawyer'];
 
 const outcomes = ['More calls from Google', 'Every lead answered', 'Quotes followed up', 'Hours back every week', 'Your tools connected', 'Numbers you can trust', 'One partner for all of it'];
 
@@ -26,12 +26,12 @@ export default function Home() {
             <span className="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
             Technology partner for small businesses · Chester &amp; Richmond, VA
           </Eyebrow>
-          <h1 className="font-display mt-5 text-[clamp(52px,5.6vw,84px)] leading-[0.88]">
-            Someone
+          <h1 className="font-display mt-5 text-[clamp(56px,5.6vw,84px)] leading-[0.88]">
+            Someone nearby
             <br />
-            nearby is
+            is searching
             <br />
-            <MorphWord words={HERO_WORDS} className="text-forest" />
+            for <MorphWord words={HERO_WORDS} className="text-forest" />
             <br />
             right now.
           </h1>
