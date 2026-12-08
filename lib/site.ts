@@ -18,15 +18,15 @@ export const site = {
 
 // The three things Vera takes responsibility for: Growth, Operations, Intelligence.
 export const pillars = [
-  { n: '01', name: 'Growth', href: '/local-seo', title: 'Get found', desc: 'More people find you on Google and Maps, and more of them call. You see the climb every month.', cta: 'How we grow you' },
-  { n: '02', name: 'Operations', href: '/ai', title: 'Get time back', desc: 'Leads answered, follow-ups sent and your tools talking to each other, so the busywork stops landing on you.', cta: 'What we take off your plate' },
-  { n: '03', name: 'Intelligence', href: '/intelligence', title: 'Know your numbers', desc: 'Sales, jobs and leads in one place, with a plain-English summary of what changed and what to do next.', cta: 'See the numbers' },
+  { n: '01', name: 'More customers', href: '/local-seo', title: 'Get found', desc: 'More people find you on Google and Maps, and more of them call. You see the climb every month.', cta: 'How we grow you' },
+  { n: '02', name: 'Less busywork', href: '/ai', title: 'Get time back', desc: 'Leads answered, follow-ups sent and your tools talking to each other, so the busywork stops landing on you.', cta: 'What we take off your plate' },
+  { n: '03', name: 'Clear numbers', href: '/intelligence', title: 'Know your numbers', desc: 'Sales, jobs and leads in one place, with a plain-English summary of what changed and what to do next.', cta: 'See the numbers' },
 ];
 
 export const nav = [
-  { href: '/local-seo', label: 'Growth' },
-  { href: '/ai', label: 'Operations' },
-  { href: '/intelligence', label: 'Intelligence' },
+  { href: '/local-seo', label: 'More customers' },
+  { href: '/ai', label: 'Less busywork' },
+  { href: '/intelligence', label: 'Clear numbers' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
 ];
@@ -35,10 +35,10 @@ export const footerNav = [
   {
     title: 'Services',
     links: [
-      { href: '/local-seo', label: 'Growth: local SEO' },
+      { href: '/local-seo', label: 'Local SEO' },
       { href: '/local-seo/google-business-profile', label: 'Google Business Profile' },
-      { href: '/ai', label: 'Operations: practical AI' },
-      { href: '/intelligence', label: 'Intelligence: reporting' },
+      { href: '/ai', label: 'AI and automation' },
+      { href: '/intelligence', label: 'Reporting' },
       { href: '/websites', label: 'Websites' },
       { href: '/pricing', label: 'Pricing' },
     ],
@@ -90,18 +90,9 @@ export type Plan = {
 
 // Start-here ladder and Partner plan from the technology-partner plan (Ben, 12/8). Proposed prices, still being tested.
 // Growth prices from the business-setup doc. Operations prices set by Ben 12/7: setup fee + monthly retainer.
-export const pricing: Record<'start' | 'growth' | 'operations' | 'web', { label: string; plans: Plan[] }> = {
-  start: {
-    label: 'Start here',
-    plans: [
-      { name: 'Rank check', price: 'Free', per: '2 minutes', kind: 'Start', desc: 'See where your website stands on Google, with the full report sent to your inbox.' },
-      { name: 'Assessment', price: '$299', per: 'one time', kind: 'Assess', desc: 'How you get customers, the tools you use and where time goes, with a 90-day plan in priority order. Credited toward any project.' },
-      { name: 'Projects', price: 'From $750', per: 'one time, quoted up front', kind: 'Implement', desc: 'We put the plan in place: Google visibility, follow-ups, connected tools or a reporting dashboard.' },
-      { name: 'Partner', price: '$750–1,500', per: '/ month', kind: 'Partner', desc: 'Your outsourced tech team. We run and improve what we built, report every month and meet with you on what is next.' },
-    ],
-  },
+export const pricing: Record<'growth' | 'operations' | 'web', { label: string; plans: Plan[] }> = {
   growth: {
-    label: 'Growth',
+    label: 'More customers',
     plans: [
       { name: 'Foundation', price: '$600–900', per: 'one time', kind: 'Setup', desc: 'Google profile, top listings, on-site fixes, Search Console and analytics, and a review link and QR card.' },
       { name: 'Maintain', price: '$300', per: '/ month', kind: 'Monthly', desc: 'Weekly Google posts, review replies, photo updates, listing checks, 10 tracked searches and a one-page monthly report.' },
@@ -109,7 +100,7 @@ export const pricing: Record<'start' | 'growth' | 'operations' | 'web', { label:
     ],
   },
   operations: {
-    label: 'Operations',
+    label: 'Less busywork',
     plans: [
       { name: 'Single job', price: '$450', per: 'setup + $79 / month', kind: 'Setup + monthly', desc: 'One AI job, like missed-call text-back or drafted review replies, set up, tuned and looked after.' },
       { name: 'Front desk', price: '$750', per: 'setup + $249 / month', kind: 'Setup + monthly', desc: 'Missed calls, texts, review replies and common questions handled, with you approving anything new.' },
@@ -125,6 +116,13 @@ export const pricing: Record<'start' | 'growth' | 'operations' | 'web', { label:
     ],
   },
 };
+
+// The main path: assess, implement, partner. Proposed test prices (Ben, 12/8).
+export const steps = [
+  { n: '1', name: 'Assessment', price: '$299', per: 'one time', desc: 'We look at how you get customers, the tools you use and where your time goes. You get a 90-day plan in priority order. Credited in full toward any project.' },
+  { n: '2', name: 'Project', price: 'From $750', per: 'quoted up front', desc: 'We put the plan in place: more calls from Google, leads answered and followed up, tools connected, or a weekly numbers summary.' },
+  { n: '3', name: 'Partner', price: 'From $750', per: '/ month', desc: 'We stay on as your tech team. We keep everything running, improve it each month and meet with you on what is next.' },
+];
 
 // What each Partner plan covers. Written limits keep the partnership clear for both sides.
 export const partnerPlans = [

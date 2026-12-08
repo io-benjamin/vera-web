@@ -33,7 +33,7 @@ export default function AiPage() {
     <>
       <JsonLd data={[serviceSchema({ name: 'Operations and AI automation for small business', serviceType: 'Business process automation', description, path: '/ai' }), faqSchema(aiFaqs), breadcrumbSchema([{ name: 'Operations', path: '/ai' }])]} />
       <PageHero
-        eyebrow="02 / Operations"
+        eyebrow="02 / Less busywork · AI and automation"
         title="Get your"
         accent="time back."
         lede="Leads in five places, quotes nobody followed up, the same details typed twice. We connect your tools and hand the repeat work to AI, so the business runs without everything going through you."

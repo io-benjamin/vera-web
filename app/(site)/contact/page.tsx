@@ -20,7 +20,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbSchema([{ name: 'Contact', path: '/contact' }])} />
       <Container className="grid gap-12 pb-24 pt-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <Eyebrow>Contact · free 30-minute call</Eyebrow>
+          <Eyebrow>Contact · book an assessment or a free 30-minute call</Eyebrow>
           <h1 className="font-display mt-4 text-[clamp(56px,7.4vw,112px)] leading-[0.86]">
             Let&apos;s
             <br />

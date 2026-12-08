@@ -30,8 +30,8 @@ export default function Header() {
             Client login
           </a>
           <span className="hidden sm:block">
-            <Link href="/free-website-check" className="btn btn-ink text-[15px]">
-              Free rank check
+            <Link href="/contact" className="btn btn-ink text-[15px]">
+              Book an assessment
             </Link>
           </span>
           <button
@@ -64,8 +64,8 @@ export default function Header() {
               </a>
             </li>
             <li className="pt-5">
-              <Link href="/free-website-check" onClick={() => setOpen(false)} className="btn btn-forest w-full">
-                Free rank check
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-forest w-full">
+                Book an assessment
               </Link>
             </li>
           </ul>

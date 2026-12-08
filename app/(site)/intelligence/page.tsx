@@ -58,7 +58,7 @@ export default function IntelligencePage() {
     <>
       <JsonLd data={[serviceSchema({ name: 'Business reporting and dashboards', serviceType: 'Business intelligence', description, path: '/intelligence' }), faqSchema(intelFaqs), breadcrumbSchema([{ name: 'Intelligence', path: '/intelligence' }])]} />
       <PageHero
-        eyebrow="03 / Intelligence"
+        eyebrow="03 / Clear numbers · Reporting"
         title="Know your"
         accent="numbers."
         lede="Sales in the POS, jobs in a spreadsheet, leads in your inbox, books in QuickBooks. We bring it into one view, so you can see how the business is really doing without pulling reports at midnight."

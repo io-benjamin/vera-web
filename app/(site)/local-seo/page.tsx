@@ -35,7 +35,7 @@ export default function LocalSeoPage() {
     <>
       <JsonLd data={[serviceSchema({ name: 'Local SEO', serviceType: 'Local search engine optimization', description, path: '/local-seo' }), faqSchema(seoFaqs), breadcrumbSchema([{ name: 'Growth: local SEO', path: '/local-seo' }])]} />
       <PageHero
-        eyebrow="01 / Growth · Chester & Richmond, VA"
+        eyebrow="01 / More customers · Local SEO in Chester & Richmond, VA"
         title="Climb the"
         accent="map."
         lede="When someone nearby searches for what you sell, Google shows three businesses on a map. We work on the things that decide who those three are: your Google profile, your listings, your reviews and your website. No ads, ever."

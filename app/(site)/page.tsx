@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import MapClimb from '@/components/MapClimb';
+import HeroResults from '@/components/HeroResults';
 import MorphWord from '@/components/MorphWord';
 import { Container, CtaBand, Eyebrow, Marquee } from '@/components/Blocks';
 import { industries, pillars, site } from '@/lib/site';
@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
+// The first phrase is what Google and screen readers see; the rest cycle in the hero.
+const HERO_WORDS = ['searching for you', 'calling you', 'waiting on a quote', 'ready to book', 'asking if you’re open'];
+
 const outcomes = ['More calls from Google', 'Every lead answered', 'Quotes followed up', 'Hours back every week', 'Your tools connected', 'Numbers you can trust', 'One partner for all of it'];
 
-// The first word is what Google and screen readers see; the rest cycle in the hero.
-const HERO_WORDS = ['business', 'crew', 'kitchen', 'front desk', 'shop', 'clinic', 'office'];
 
 export default function Home() {
   return (
@@ -23,25 +24,25 @@ export default function Home() {
         <div className="flex min-w-0 flex-[1_1_520px] flex-col justify-center">
           <Eyebrow className="flex items-center gap-2.5">
             <span className="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
-            Technology partner for small business · Chester &amp; Richmond, VA
+            Technology partner for small businesses · Chester &amp; Richmond, VA
           </Eyebrow>
-          <h1 className="font-display mt-5 text-[clamp(56px,5.6vw,84px)] leading-[0.88]">
-            Your <MorphWord words={HERO_WORDS} className="text-forest" />,
+          <h1 className="font-display mt-5 text-[clamp(52px,5.4vw,80px)] leading-[0.88]">
+            Someone is
             <br />
-            better
+            <MorphWord words={HERO_WORDS} className="text-forest" />
             <br />
-            connected.
+            right now.
           </h1>
           <p className="mt-7 max-w-[28em] text-[20px] leading-relaxed text-body sm:text-[21px]">
-            No tech team? That&apos;s us. We bring in more customers, take the busywork off your plate, and show you how the business is really doing.
+            Vera is the technology partner for small businesses. We make sure customers find you, every lead gets an answer fast, and you can see what&apos;s working, without hiring a tech team.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/free-website-check" className="btn btn-forest text-[17px]">Get a free rank check</Link>
-            <Link href="/contact" className="btn btn-line text-[17px]">Book an assessment</Link>
+            <Link href="/contact" className="btn btn-forest text-[17px]">Book an assessment</Link>
+            <Link href="/free-website-check" className="btn btn-line text-[17px]">Free rank check</Link>
           </div>
         </div>
         <div className="min-w-0 flex-[1_1_520px]">
-          <MapClimb />
+          <HeroResults />
         </div>
       </Container>
 

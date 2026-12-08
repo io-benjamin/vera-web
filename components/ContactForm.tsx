@@ -58,7 +58,7 @@ export default function ContactForm() {
       </div>
       <label className="block text-[15px] font-semibold">
         What are you interested in?
-        <select name="interest" className={field} defaultValue="seo">
+        <select name="interest" className={field} defaultValue="assessment">
           <option value="seo">Getting found on Google</option>
           <option value="ai">Saving time on busywork</option>
           <option value="reporting">Seeing my numbers in one place</option>
