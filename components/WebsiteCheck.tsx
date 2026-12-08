@@ -90,7 +90,7 @@ export default function WebsiteCheck() {
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href="/contact" className="btn btn-forest text-[16px]">Talk to us about it</a>
-                <a href="/pricing" className="btn btn-line text-[16px]">See the full audit</a>
+                <a href="/pricing" className="btn btn-line text-[16px]">See the full assessment</a>
               </div>
             </div>
           </section>

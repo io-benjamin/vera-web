@@ -39,7 +39,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-dark-line">
         <div className="font-mono mx-auto flex max-w-[1280px] flex-wrap justify-between gap-3 px-5 py-5 text-[12px] sm:px-8 lg:px-14">
-          <span>© {new Date().getFullYear()} Vera. Organic search only, no ads.</span>
+          <span>© {new Date().getFullYear()} Vera. Growth, operations and intelligence for small business.</span>
           <a href="/portal" className="text-[var(--cream)] no-underline hover:underline">Client login</a>
         </div>
       </div>

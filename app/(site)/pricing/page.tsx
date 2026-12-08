@@ -3,22 +3,22 @@ import PricingTabs from '@/components/PricingTabs';
 import { Container, CtaBand, Eyebrow, Marquee } from '@/components/Blocks';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
-import { launchOffer } from '@/lib/site';
+import { launchOffer, partnerPlans } from '@/lib/site';
 
 const description =
-  'Clear prices for local SEO, practical AI and small business websites. Audit $250, setup from $600, monthly plans from $300. No ad spend, no long contracts.';
+  'Clear prices for a small business technology partner: a $299 assessment, projects from $750, and Partner plans from $750 a month. Local SEO from $300 a month. No ad spend, no long contracts.';
 
 export const metadata: Metadata = {
-  title: 'Pricing: Local SEO, AI and Websites for Small Business',
+  title: 'Pricing: Technology Partner, Local SEO and AI for Small Business',
   description,
   alternates: { canonical: '/pricing' },
   openGraph: { title: 'Pricing | Vera', description, url: '/pricing' },
 };
 
 const terms = [
-  ['3 months, then monthly', "Search takes a little time to move. After 3 months, stay month to month with 30 days' notice."],
-  ['Audit fee comes back', 'Sign up for Foundation within 30 days and the audit is credited in full.'],
-  ['No fake promises', 'Nobody can guarantee #1. We guarantee the work and show every change.'],
+  ['Assessment fee comes back', 'Start any project within 30 days and the $299 is credited in full.'],
+  ['Limits in writing', 'Every plan lists its hours, workflows and reply times. Anything bigger is quoted before we start.'],
+  ['3 months, then monthly', "Monthly plans run 3 months, then month to month with 30 days' notice."],
 ];
 
 export default function PricingPage() {
@@ -38,6 +38,27 @@ export default function PricingPage() {
       </Container>
       <Marquee items={[launchOffer, launchOffer]} />
       <Container>
+        <section className="flex flex-wrap gap-14 py-20">
+          <div className="min-w-0 flex-[1_1_320px]">
+            <h2 className="font-display text-[clamp(40px,5vw,72px)] leading-[0.9]">Partner plans</h2>
+            <p className="mt-5 max-w-[24em] text-[18px] leading-relaxed text-body">After a project, we stay on as your tech team. Software you sign up for is billed at cost.</p>
+          </div>
+          <div className="grid min-w-0 flex-[2_1_560px] gap-4 sm:grid-cols-2">
+            {partnerPlans.map((p, i) => (
+              <article key={p.name} data-reveal className={`border-[1.5px] border-ink p-7 ${i === 1 ? 'bg-ink text-[var(--cream)]' : 'bg-paper'}`}>
+                <h3 className="font-display text-[36px] leading-[0.95]">{p.name}</h3>
+                <div className="font-display mt-1 text-[44px] leading-none">{p.price}<span className="ml-1 text-[15px] font-medium normal-case" style={{ fontFamily: "var(--font-body)" }}>{p.per}</span></div>
+                <ul className="mt-5 space-y-2 text-[16px]">
+                  {p.items.map((it) => (
+                    <li key={it} className="flex gap-2"><span aria-hidden="true">✓</span>{it}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      </Container>
+      <Container>
         <section className="grid gap-10 py-20 md:grid-cols-3">
           {terms.map(([t, d]) => (
             <div key={t} data-reveal>
@@ -47,7 +68,7 @@ export default function PricingPage() {
           ))}
         </section>
       </Container>
-      <CtaBand title={<>Not sure where<br />to start?</>} href="/free-website-check" label="Get a free rank check" />
+      <CtaBand title={<>Not sure where<br />to start?</>} href="/contact" label="Book an assessment" />
     </>
   );
 }

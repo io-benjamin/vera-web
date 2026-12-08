@@ -4,7 +4,7 @@ import { Container, CtaBand, PageHero, SectionTitle } from '@/components/Blocks'
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 
-const description = 'Vera is a local SEO and practical AI studio based in Chester, VA, started by Ben to help small businesses get found without ads.';
+const description = 'Vera is a technology partner for small businesses, based in Chester, VA. Started by Ben, a software engineer, to help owners get found, save time and see their numbers.';
 
 export const metadata: Metadata = {
   title: 'About Vera',
@@ -17,7 +17,8 @@ const beliefs = [
   ['No ads', "Paid ads stop the day you stop paying. Organic work keeps paying off, and you keep everything we build."],
   ['Show the work', 'Every change is logged with a date, so you can see what moved your numbers and what didn’t.'],
   ['Small, useful AI', 'AI should take a job off your plate, not add a new app to learn.'],
-  ['Plain English', 'One-page reports you can read in two minutes. No jargon, no vanity charts.'],
+  ['One partner', 'Google, follow-ups, tools and reports handled by one person who knows your business.'],
+  ['Plain English', 'Reports you can read in two minutes. No jargon, no vanity charts.'],
 ];
 
 export default function AboutPage() {
@@ -26,9 +27,9 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema([{ name: 'About', path: '/about' }])} />
       <PageHero
         eyebrow="About · Chester, VA"
-        title="Local people,"
-        accent="local search."
-        lede="Vera is run by Ben, who builds websites and software in Chester, VA. Helping his family's business show up on Google made it clear how many customers local businesses lose to problems that are quick to fix. Vera does that work for restaurants, salons, contractors, clinics, shops and any business people search for nearby."
+        title="Your tech team,"
+        accent="down the road."
+        lede="Vera is run by Ben, a software engineer in Chester, VA. Most small businesses don't have anyone whose job is technology, so the owner ends up doing it at night. Vera takes that on for contractors, restaurants, clinics, shops and any business where the work has outgrown doing it all by hand."
       />
       {/* TODO(Ben): add a real photo of you and a few lines in your own words. */}
       <Container>

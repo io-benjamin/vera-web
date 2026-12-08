@@ -8,6 +8,7 @@ const routes: { path: string; priority: number; freq: 'weekly' | 'monthly' | 'ye
   { path: '/local-seo', priority: 0.9, freq: 'monthly' },
   { path: '/local-seo/google-business-profile', priority: 0.8, freq: 'monthly' },
   { path: '/ai', priority: 0.9, freq: 'monthly' },
+  { path: '/intelligence', priority: 0.8, freq: 'monthly' },
   { path: '/websites', priority: 0.7, freq: 'monthly' },
   { path: '/pricing', priority: 0.8, freq: 'monthly' },
   { path: '/work', priority: 0.7, freq: 'monthly' },

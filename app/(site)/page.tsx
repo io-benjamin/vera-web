@@ -3,18 +3,18 @@ import Link from 'next/link';
 import MapClimb from '@/components/MapClimb';
 import MorphWord from '@/components/MorphWord';
 import { Container, CtaBand, Eyebrow, Marquee } from '@/components/Blocks';
-import { industries, site } from '@/lib/site';
+import { industries, pillars, site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Vera | Local SEO and Practical AI for Small Business in Chester & Richmond, VA' },
+  title: { absolute: 'Vera | Technology Partner for Small Businesses in Chester & Richmond, VA' },
   description: site.description,
   alternates: { canonical: '/' },
 };
 
-const searches = ['plumber open now', 'hair salon near me', 'roof repair midlothian', 'dentist accepting new patients', 'auto repair chester va', 'dog groomer near me', 'tacos near me', 'yoga class richmond'];
+const outcomes = ['More calls from Google', 'Every lead answered', 'Quotes followed up', 'Hours back every week', 'Your tools connected', 'Numbers you can trust', 'One partner for all of it'];
 
 // The first word is what Google and screen readers see; the rest cycle in the hero.
-const HERO_WORDS = ['you', 'a plumber', 'a dentist', 'a barber', 'tacos', 'a roofer', 'a mechanic', 'a florist', 'a lawyer'];
+const HERO_WORDS = ['business', 'crew', 'kitchen', 'front desk', 'shop', 'clinic', 'office'];
 
 export default function Home() {
   return (
@@ -23,23 +23,21 @@ export default function Home() {
         <div className="flex min-w-0 flex-[1_1_520px] flex-col justify-center">
           <Eyebrow className="flex items-center gap-2.5">
             <span className="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
-            Local SEO and practical AI · Chester &amp; Richmond, VA
+            Technology partner for small business · Chester &amp; Richmond, VA
           </Eyebrow>
           <h1 className="font-display mt-5 text-[clamp(56px,5.6vw,84px)] leading-[0.88]">
-            Someone nearby
+            Your <MorphWord words={HERO_WORDS} className="text-forest" />,
             <br />
-            is searching
+            better
             <br />
-            for <MorphWord words={HERO_WORDS} className="text-forest" />
-            <br />
-            right now.
+            connected.
           </h1>
           <p className="mt-7 max-w-[28em] text-[20px] leading-relaxed text-body sm:text-[21px]">
-            We move small businesses up Google, without ads, and set up AI so you never miss the new customers.
+            No tech team? That&apos;s us. We bring in more customers, take the busywork off your plate, and show you how the business is really doing.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/free-website-check" className="btn btn-forest text-[17px]">Get a free rank check</Link>
-            <Link href="/local-seo" className="btn btn-line text-[17px]">How it works</Link>
+            <Link href="/contact" className="btn btn-line text-[17px]">Book an assessment</Link>
           </div>
         </div>
         <div className="min-w-0 flex-[1_1_520px]">
@@ -47,26 +45,22 @@ export default function Home() {
         </div>
       </Container>
 
-      <Marquee items={searches} />
+      <Marquee items={outcomes} />
 
       <Container>
-        <section aria-label="Services" className="grid gap-0 py-28 md:grid-cols-2">
-          <div data-reveal className="pb-12 md:pb-0 md:pr-10">
-            <div className="font-mono text-[13px] text-forest">01 / Organic search</div>
-            <h2 className="font-display mt-3 text-[56px] leading-[0.9] sm:text-[64px]">Climb the map</h2>
-            <p className="mt-5 max-w-[30em] text-[19px] leading-relaxed text-body">
-              More people find you on Google and Maps. You see the climb in a one-page report every month.
-            </p>
-            <Link href="/local-seo" className="link-underline mt-6 inline-block py-2 text-[17px] font-semibold text-forest">How local SEO works →</Link>
-          </div>
-          <div data-reveal className="border-t border-line pt-12 md:border-l md:border-t-0 md:pl-10 md:pt-0">
-            <div className="font-mono text-[13px] text-forest">02 / Practical AI</div>
-            <h2 className="font-display mt-3 text-[56px] leading-[0.9] sm:text-[64px]">Catch every customer</h2>
-            <p className="mt-5 max-w-[30em] text-[19px] leading-relaxed text-body">
-              Missed calls get a text back, reviews get a reply, quotes get a follow-up. You approve, AI does the rest.
-            </p>
-            <Link href="/ai" className="link-underline mt-6 inline-block py-2 text-[17px] font-semibold text-forest">See the AI jobs →</Link>
-          </div>
+        <section aria-label="What Vera does" className="grid gap-0 py-28 md:grid-cols-3">
+          {pillars.map((p, i) => (
+            <div
+              key={p.name}
+              data-reveal
+              className={i === 0 ? 'pb-12 md:pb-0 md:pr-10' : `border-t border-line pt-12 md:border-l md:border-t-0 md:pl-10 md:pt-0 ${i < pillars.length - 1 ? 'pb-12 md:pb-0 md:pr-10' : ''}`}
+            >
+              <div className="font-mono text-[13px] text-forest">{p.n} / {p.name}</div>
+              <h2 className="font-display mt-3 text-[52px] leading-[0.9] sm:text-[60px]">{p.title}</h2>
+              <p className="mt-5 max-w-[30em] text-[19px] leading-relaxed text-body">{p.desc}</p>
+              <Link href={p.href} className="link-underline mt-6 inline-block py-2 text-[17px] font-semibold text-forest">{p.cta} →</Link>
+            </div>
+          ))}
         </section>
       </Container>
 
@@ -74,9 +68,9 @@ export default function Home() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 data-reveal className="font-display text-[clamp(44px,5vw,72px)] leading-[0.9]">
-              If people search for it,
+              If it runs your business,
               <br />
-              <span className="text-mint">we can help them find you.</span>
+              <span className="text-mint">we can make it run better.</span>
             </h2>
 
           </div>
@@ -84,15 +78,15 @@ export default function Home() {
             {industries.map((ind) => (
               <li key={ind.name} data-reveal className="border-b border-dark-line py-6 sm:pr-6">
                 <span className="font-display block text-[26px] leading-none">{ind.name}</span>
-                <span className="font-mono mt-2 block text-[12px] text-mint">{ind.searches}</span>
+                <span className="font-mono mt-2 block text-[12px] text-mint">{ind.wins}</span>
               </li>
             ))}
           </ul>
           <ol className="mt-16 grid gap-6 md:grid-cols-3">
             {[
-              ['Audit', 'Where you rank today, and who is beating you.'],
-              ['Fix', "We handle it. You don't lift a finger."],
-              ['Report', 'One page a month showing the climb.'],
+              ['Assess', 'Where customers, time and money are slipping, and a 90-day plan.'],
+              ['Implement', "We put it in place. You don't lift a finger."],
+              ['Partner', 'We keep it running, report every month and find the next win.'],
             ].map(([t, d], i) => (
               <li key={t} data-reveal className="flex gap-5">
                 <span className="font-display w-10 text-[40px] leading-none text-mint">{i + 1}</span>
@@ -108,7 +102,7 @@ export default function Home() {
       </section>
 
       <div className="pt-4" />
-      <CtaBand title={<>Where do you show up<br />on Google?</>} href="/free-website-check" label="Get a free rank check" />
+      <CtaBand title={<>What&apos;s slowing<br />your business down?</>} href="/contact" label="Book an assessment" />
     </>
   );
 }

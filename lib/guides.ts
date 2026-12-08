@@ -47,7 +47,7 @@ export const guides: Guide[] = [
       {
         h: 'What we charge',
         p: [
-          'Our audit is $250 and is credited toward setup if you sign up within 30 days. Foundation setup is $600 to $900 depending on how much needs fixing. After that, Maintain is $300 a month and Grow is $650 a month. Every plan is organic. We never run ads.',
+          'Our business assessment is $299 and is credited toward any project you start within 30 days. Foundation setup is $600 to $900 depending on how much needs fixing. After that, Maintain is $300 a month and Grow is $650 a month. Every plan is organic. We never run ads.',
         ],
       },
       {

@@ -35,7 +35,7 @@ const logo = localFont({ src: './fonts/Outfit-600.woff2', weight: '600', variabl
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Vera | Local SEO and Practical AI for Small Business in Chester & Richmond, VA',
+    default: 'Vera | Technology Partner for Small Businesses in Chester & Richmond, VA',
     template: '%s | Vera',
   },
   description: site.description,

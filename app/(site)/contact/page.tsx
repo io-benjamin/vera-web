@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 
-const description = 'Contact Vera for local SEO, practical AI or a new website. Based in Chester, VA, serving Chesterfield, Richmond and beyond. Free 30-minute call.';
+const description = 'Contact Vera, the technology partner for small businesses in Chester, VA. Book an assessment or a free 30-minute call. Serving Chesterfield, Richmond and beyond.';
 
 export const metadata: Metadata = {
   title: 'Contact',

@@ -6,7 +6,7 @@ import { pricing } from '@/lib/site';
 type Key = keyof typeof pricing;
 
 export default function PricingTabs() {
-  const [tab, setTab] = useState<Key>('seo');
+  const [tab, setTab] = useState<Key>('start');
   const keys = Object.keys(pricing) as Key[];
   const plans = pricing[tab].plans;
 
