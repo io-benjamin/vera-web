@@ -6,6 +6,7 @@ import { CLIENT_STATUS_LABELS, normalizeServices, SERVICE_AREAS } from '@/lib/po
 import { PortalShell } from '../_components/shell';
 import { formatDate, formatPeriod } from '../_components/ui';
 import { importTacontigo } from './actions';
+import { getOpenTaskCounts } from '@/lib/portal/activity';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Clients' };
@@ -36,9 +37,11 @@ export default async function TeamHome({ searchParams }: { searchParams: { error
   const openFixes = rows.reduce((t, r) => t + r.s.fixes.length, 0);
   const waiting = rows.reduce((t, r) => t + r.s.waiting, 0);
   const hasTacontigo = clients.some((c) => c.slug === 'tacontigo');
+  const aiTasks = await getOpenTaskCounts(viewer);
+  const aiOpen = Object.values(aiTasks).reduce((t, n) => t + n, 0);
 
   return (
-    <PortalShell viewer={viewer} nav={[{ href: '/portal/team', label: 'All clients', active: true }]}>
+    <PortalShell viewer={viewer} nav={[{ href: '/portal/team', label: 'All clients', active: true }, { href: '/portal/team/activity', label: 'AI activity' }]}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="portal-mono text-xs uppercase tracking-[0.08em] text-portal-muted">Owner dashboard</p>
@@ -50,6 +53,16 @@ export default async function TeamHome({ searchParams }: { searchParams: { error
       </div>
 
       {searchParams.error && <p className="mt-4 text-sm text-portal-bad">{searchParams.error}</p>}
+
+      {aiOpen > 0 && (
+        <Link href="/portal/team/activity" className="mt-6 flex flex-wrap items-center justify-between gap-3 border-l-4 border-portal-accent bg-portal-surface px-5 py-3 text-sm hover:bg-portal-sunken">
+          <span>
+            <strong>{aiOpen} AI {aiOpen === 1 ? 'task needs' : 'tasks need'} a person</strong>{' '}
+            <span className="text-portal-muted">across {Object.keys(aiTasks).length} {Object.keys(aiTasks).length === 1 ? 'client' : 'clients'}: callbacks, approvals and errors.</span>
+          </span>
+          <span className="font-semibold underline">Open AI activity</span>
+        </Link>
+      )}
 
       <dl className="mt-8 grid grid-cols-2 border-y border-portal-line md:grid-cols-4">
         {[
