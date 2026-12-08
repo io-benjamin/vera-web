@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import HeroResults from '@/components/HeroResults';
+import MapClimb from '@/components/MapClimb';
 import MorphWord from '@/components/MorphWord';
 import { Container, CtaBand, Eyebrow, Marquee } from '@/components/Blocks';
 import { industries, pillars, site } from '@/lib/site';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // The first phrase is what Google and screen readers see; the rest cycle in the hero.
-const HERO_WORDS = ['searching for you', 'calling you', 'waiting on a quote', 'ready to book', 'asking if you’re open'];
+const HERO_WORDS = ['looking for you', 'calling you', 'texting you', 'ready to book', 'waiting on you'];
 
 const outcomes = ['More calls from Google', 'Every lead answered', 'Quotes followed up', 'Hours back every week', 'Your tools connected', 'Numbers you can trust', 'One partner for all of it'];
 
@@ -26,8 +26,10 @@ export default function Home() {
             <span className="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
             Technology partner for small businesses · Chester &amp; Richmond, VA
           </Eyebrow>
-          <h1 className="font-display mt-5 text-[clamp(52px,5.4vw,80px)] leading-[0.88]">
-            Someone is
+          <h1 className="font-display mt-5 text-[clamp(52px,5.6vw,84px)] leading-[0.88]">
+            Someone
+            <br />
+            nearby is
             <br />
             <MorphWord words={HERO_WORDS} className="text-forest" />
             <br />
@@ -42,7 +44,7 @@ export default function Home() {
           </div>
         </div>
         <div className="min-w-0 flex-[1_1_520px]">
-          <HeroResults />
+          <MapClimb />
         </div>
       </Container>
 
