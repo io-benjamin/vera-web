@@ -6,44 +6,44 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 import { aiFaqs } from '@/lib/site';
 
 const description =
-  'Practical AI for small businesses in Chester and Richmond, VA: missed-call text-back, review reply drafts, quote and booking follow-ups, set up inside the tools you already use.';
+  'Operations help for small businesses in Chester and Richmond, VA: AI that answers leads, follows up on quotes and connects the tools you already use, so the busywork stops landing on you.';
 
 export const metadata: Metadata = {
-  title: 'Practical AI for Small Businesses in Chester & Richmond, VA',
+  title: 'AI and Automation for Small Business Operations in Chester & Richmond, VA',
   description,
   alternates: { canonical: '/ai' },
   openGraph: { title: 'Practical AI for small businesses | Vera', description, url: '/ai' },
 };
 
 const jobs = [
-  ['Missed calls', 'Text-back in seconds', 'Every missed call gets a friendly text with your hours, menu or booking link.'],
-  ['Reviews', 'Replies, drafted', 'A reply for each Google review, in your voice, waiting for one tap to approve.'],
-  ['Quotes & bookings', 'Follow-ups that happen', "Reminders and nudges go out on time, so leads don't go cold while you work."],
-  ['Questions', 'Answers from your facts', '"Are you open Sunday?" answered from your real hours, never made up.'],
+  ['Leads', 'Every inquiry caught', 'Calls, forms and emails land in one place, sorted, with the right person told right away.'],
+  ['Follow-ups', 'Quotes that close', "Reminders and nudges go out on time, so leads don't go cold while you're on a job."],
+  ['Admin', 'Less typing', 'Details entered once and passed between your tools, not retyped into three spreadsheets.'],
+  ['Customers', 'Answers from your facts', 'Missed calls get a text back and common questions get answered from your real hours and prices.'],
 ];
 
 const rules = [
   'You set what it can say. Anything outside that comes to you.',
-  'It works inside your phone, Google profile and inbox. No new app.',
+  'It works inside the tools you already use. No new app to learn.',
   "If it isn't saving you time after a month, we switch it off.",
 ];
 
 export default function AiPage() {
   return (
     <>
-      <JsonLd data={[serviceSchema({ name: 'Practical AI for small business', serviceType: 'AI automation', description, path: '/ai' }), faqSchema(aiFaqs), breadcrumbSchema([{ name: 'Practical AI', path: '/ai' }])]} />
+      <JsonLd data={[serviceSchema({ name: 'Operations and AI automation for small business', serviceType: 'Business process automation', description, path: '/ai' }), faqSchema(aiFaqs), breadcrumbSchema([{ name: 'Operations', path: '/ai' }])]} />
       <PageHero
-        eyebrow="02 / Practical AI for small business"
-        title="Catch every"
-        accent="customer."
-        lede="Climbing the map brings more calls, more messages and more reviews. We set up AI that handles the small, repeat jobs inside the tools you already use, so a busy rush doesn't cost you the next customer."
+        eyebrow="02 / Less busywork · AI and automation"
+        title="Get your"
+        accent="time back."
+        lede="Leads in five places, quotes nobody followed up, the same details typed twice. We connect your tools and hand the repeat work to AI, so the business runs without everything going through you."
       >
         <MissedCallDemo />
       </PageHero>
 
       <section className="bg-ink py-20 text-[var(--cream)]">
         <Container>
-          <SectionTitle className="mb-10">Jobs we hand to AI</SectionTitle>
+          <SectionTitle className="mb-10">What we take off your plate</SectionTitle>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {jobs.map(([tag, title, desc]) => (
               <div key={title} data-reveal className="border-[1.5px] border-dark-line p-6">
@@ -76,7 +76,7 @@ export default function AiPage() {
         </section>
       </Container>
 
-      <CtaBand title={<>What&apos;s eating<br />your week?</>} href="/contact" label="Book a free 30-minute call" />
+      <CtaBand title={<>What&apos;s eating<br />your week?</>} href="/contact" label="Book an assessment" />
     </>
   );
 }

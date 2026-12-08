@@ -32,7 +32,7 @@ export default function FreeCheckPage() {
         </div>
         <WebsiteCheck />
       </Container>
-      <CtaBand title={<>Want the full<br />map picture?</>} href="/pricing" label="See the $250 audit" />
+      <CtaBand title={<>Want the full<br />picture?</>} href="/pricing" label="See the $299 assessment" />
     </>
   );
 }

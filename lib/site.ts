@@ -11,14 +11,22 @@ export const site = {
   city: 'Chester',
   region: 'VA',
   areaServed: ['Chester, VA', 'Chesterfield County, VA', 'Richmond, VA', 'Midlothian, VA', 'Henrico, VA'],
-  tagline: 'Organic local SEO and practical AI for small businesses. No ads.',
+  tagline: 'Your business. Better connected.',
   description:
-    'Vera helps small businesses in Chester and Richmond, VA get found on Google without ads, then sets up practical AI that answers missed calls, drafts review replies and follows up on quotes.',
+    'Vera is the technology partner for small businesses in Chester and Richmond, VA. We help you get found on Google without ads, take repeat work off your plate with practical AI, and see how your business is really doing.',
 };
 
+// The three things Vera takes responsibility for: Growth, Operations, Intelligence.
+export const pillars = [
+  { n: '01', name: 'More customers', href: '/local-seo', title: 'Get found', desc: 'More people find you on Google and Maps, and more of them call. You see the climb every month.', cta: 'How we grow you' },
+  { n: '02', name: 'Less busywork', href: '/ai', title: 'Get time back', desc: 'Leads answered, follow-ups sent and your tools talking to each other, so the busywork stops landing on you.', cta: 'What we take off your plate' },
+  { n: '03', name: 'Clear numbers', href: '/intelligence', title: 'Know your numbers', desc: 'Sales, jobs and leads in one place, with a plain-English summary of what changed and what to do next.', cta: 'See the numbers' },
+];
+
 export const nav = [
-  { href: '/local-seo', label: 'Get found' },
-  { href: '/ai', label: 'Get time back' },
+  { href: '/local-seo', label: 'More customers' },
+  { href: '/ai', label: 'Less busywork' },
+  { href: '/intelligence', label: 'Clear numbers' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
 ];
@@ -29,7 +37,8 @@ export const footerNav = [
     links: [
       { href: '/local-seo', label: 'Local SEO' },
       { href: '/local-seo/google-business-profile', label: 'Google Business Profile' },
-      { href: '/ai', label: 'Practical AI' },
+      { href: '/ai', label: 'AI and automation' },
+      { href: '/intelligence', label: 'Reporting' },
       { href: '/websites', label: 'Websites' },
       { href: '/pricing', label: 'Pricing' },
     ],
@@ -57,16 +66,17 @@ export const footerNav = [
   },
 ];
 
-// Kinds of businesses Vera works with. Used on the homepage and service pages.
+// Kinds of businesses Vera works with: any owner-run business where the work has outgrown
+// doing it all by hand. `searches` is what their customers type; `wins` is what Vera fixes inside.
 export const industries = [
-  { name: 'Restaurants & food trucks', searches: 'tacos near me · lunch open now' },
-  { name: 'Salons & barbers', searches: 'hair salon near me · fade haircut' },
-  { name: 'Contractors & home services', searches: 'plumber open now · roof repair' },
-  { name: 'Clinics, dentists & vets', searches: 'dentist accepting new patients' },
-  { name: 'Shops & boutiques', searches: 'gift shop near me · florist' },
-  { name: 'Auto repair & detailing', searches: 'oil change near me · brake repair' },
-  { name: 'Gyms & studios', searches: 'yoga class near me · personal trainer' },
-  { name: 'Professional services', searches: 'accountant near me · notary' },
+  { name: 'Contractors & trades', searches: 'roof repair · electrician near me', wins: 'Quotes followed up · jobs scheduled' },
+  { name: 'Home services', searches: 'plumber open now · house cleaning', wins: 'Missed calls caught · crews dispatched' },
+  { name: 'Staffing', searches: 'skilled labor staffing richmond', wins: 'Requests logged · candidates followed up' },
+  { name: 'Restaurants & food trucks', searches: 'tacos near me · lunch open now', wins: 'Catering leads · sales by day' },
+  { name: 'Clinics, dentists & vets', searches: 'dentist accepting new patients', wins: 'Intake forms · reminders sent' },
+  { name: 'Professional services', searches: 'accountant near me · notary', wins: 'Client intake · documents in order' },
+  { name: 'Salons & studios', searches: 'hair salon near me · yoga class', wins: 'Bookings filled · no-shows down' },
+  { name: 'Shops & auto repair', searches: 'oil change near me · florist', wins: 'Repeat customers · stock in view' },
 ];
 
 export type Plan = {
@@ -78,24 +88,23 @@ export type Plan = {
   features?: string[];
 };
 
-// SEO prices come from the draft business-setup doc. AI prices set by Ben 12/7: setup fee + monthly retainer.
-export const pricing: Record<'seo' | 'ai' | 'web', { label: string; plans: Plan[] }> = {
-  seo: {
-    label: 'Get found',
+// Start-here ladder and Partner plan from the technology-partner plan (Ben, 12/8). Proposed prices, still being tested.
+// Growth prices from the business-setup doc. Operations prices set by Ben 12/7: setup fee + monthly retainer.
+export const pricing: Record<'growth' | 'operations' | 'web', { label: string; plans: Plan[] }> = {
+  growth: {
+    label: 'More customers',
     plans: [
-      { name: 'Audit', price: '$250', per: 'one time', kind: 'Start', desc: "Where you rank, what's holding you back, and a fix list in order. Credited toward Foundation if you sign up within 30 days." },
       { name: 'Foundation', price: '$600–900', per: 'one time', kind: 'Setup', desc: 'Google profile, top listings, on-site fixes, Search Console and analytics, and a review link and QR card.' },
       { name: 'Maintain', price: '$300', per: '/ month', kind: 'Monthly', desc: 'Weekly Google posts, review replies, photo updates, listing checks, 10 tracked searches and a one-page monthly report.' },
       { name: 'Grow', price: '$650', per: '/ month', kind: 'Monthly', desc: 'Everything in Maintain, plus 2 pages or posts a month, local links and citations, 25 tracked searches and a monthly call.' },
     ],
   },
-  ai: {
-    label: 'Get time back',
+  operations: {
+    label: 'Less busywork',
     plans: [
-      { name: 'Discovery', price: 'Free', per: '30 min', kind: 'Start', desc: 'We find the jobs eating your week and pick one to automate first.' },
       { name: 'Single job', price: '$450', per: 'setup + $79 / month', kind: 'Setup + monthly', desc: 'One AI job, like missed-call text-back or drafted review replies, set up, tuned and looked after.' },
       { name: 'Front desk', price: '$750', per: 'setup + $249 / month', kind: 'Setup + monthly', desc: 'Missed calls, texts, review replies and common questions handled, with you approving anything new.' },
-      { name: 'Custom', price: 'From $2,000', per: 'setup, monthly quoted per project', kind: 'Setup + monthly', desc: 'Quotes, bookings and follow-ups wired into the tools you already use.' },
+      { name: 'Custom', price: 'From $2,000', per: 'setup, monthly quoted per project', kind: 'Setup + monthly', desc: 'Leads, quotes, bookings and follow-ups wired into the tools you already use.' },
     ],
   },
   web: {
@@ -107,6 +116,19 @@ export const pricing: Record<'seo' | 'ai' | 'web', { label: string; plans: Plan[
     ],
   },
 };
+
+// The main path: assess, implement, partner. Proposed test prices (Ben, 12/8).
+export const steps = [
+  { n: '1', name: 'Assessment', price: '$299', per: 'one time', desc: 'We look at how you get customers, the tools you use and where your time goes. You get a 90-day plan in priority order. Credited in full toward any project.' },
+  { n: '2', name: 'Project', price: 'From $750', per: 'quoted up front', desc: 'We put the plan in place: more calls from Google, leads answered and followed up, tools connected, or a weekly numbers summary.' },
+  { n: '3', name: 'Partner', price: 'From $750', per: '/ month', desc: 'We stay on as your tech team. We keep everything running, improve it each month and meet with you on what is next.' },
+];
+
+// What each Partner plan covers. Written limits keep the partnership clear for both sides.
+export const partnerPlans = [
+  { name: 'Partner', price: '$750', per: '/ month', items: ['Up to 3 workflows looked after', '5 hours of improvements a month', 'Reply within 1 business day', 'Monthly report and a 30-minute call'] },
+  { name: 'Partner Plus', price: '$1,500', per: '/ month', items: ['Up to 8 workflows looked after', '12 hours of improvements a month', 'Same-day reply on business days', 'Live dashboard and a monthly strategy meeting'] },
+];
 
 export const launchOffer = 'First 3 clients get 40% off their first 3 months, in exchange for a case study.';
 
@@ -124,6 +146,12 @@ export const aiFaqs: Faq[] = [
   { q: 'Will AI talk to my customers without me knowing?', a: 'Only within rules you set. Anything outside them, like a complaint or a big order, comes straight to you.' },
   { q: 'Do I need new software?', a: 'No. We set it up inside the phone, Google profile, inbox and booking tools you already use.' },
   { q: 'What if it doesn’t help?', a: "If it isn't saving you time after a month, we switch it off." },
+];
+
+export const intelFaqs: Faq[] = [
+  { q: 'Do I have to change software?', a: 'No. We work with what you already run, like your POS, accounting, spreadsheets and inbox, and bring the numbers together.' },
+  { q: 'Who can see my data?', a: 'You and the people you choose. We only connect what we need, and you can disconnect anything at any time.' },
+  { q: 'What does it cost?', a: 'Reporting is set up as a project, quoted up front after the assessment. Partner Plus includes a live dashboard.' },
 ];
 
 export type CaseStudy = {

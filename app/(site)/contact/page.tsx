@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 
-const description = 'Contact Vera for local SEO, practical AI or a new website. Based in Chester, VA, serving Chesterfield, Richmond and beyond. Free 30-minute call.';
+const description = 'Contact Vera, the technology partner for small businesses in Chester, VA. Book an assessment or a free 30-minute call. Serving Chesterfield, Richmond and beyond.';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -20,7 +20,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbSchema([{ name: 'Contact', path: '/contact' }])} />
       <Container className="grid gap-12 pb-24 pt-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <Eyebrow>Contact · free 30-minute call</Eyebrow>
+          <Eyebrow>Contact · book an assessment or a free 30-minute call</Eyebrow>
           <h1 className="font-display mt-4 text-[clamp(56px,7.4vw,112px)] leading-[0.86]">
             Let&apos;s
             <br />

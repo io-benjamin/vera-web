@@ -16,7 +16,7 @@ export function businessSchema() {
     image: `${site.url}/opengraph-image`,
     address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'US' },
     areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
-    knowsAbout: ['Local SEO', 'Google Business Profile optimization', 'AI automation for small business', 'Small business websites'],
+    knowsAbout: ['Local SEO', 'Google Business Profile optimization', 'AI automation for small business', 'Business process automation', 'Business reporting and dashboards', 'Small business websites'],
   };
 }
 
