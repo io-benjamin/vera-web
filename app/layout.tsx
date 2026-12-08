@@ -29,6 +29,8 @@ const mono = localFont({
   ],
   variable: '--font-mono',
   display: 'swap',
+  // Small labels only: load it normally so it doesn't compete with the headline font.
+  preload: false,
 });
 const logo = localFont({ src: './fonts/Outfit-600.woff2', weight: '600', variable: '--font-logo', display: 'swap' });
 
