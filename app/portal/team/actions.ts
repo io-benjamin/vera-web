@@ -8,7 +8,7 @@ import { blankSnapshot, RESERVED_SLUGS, slugify, type NewClientInput } from '@/l
 import { getViewer, INTERNAL_FIELDS } from '@/lib/portal/data';
 import { tacontigo } from '@/lib/portal/sample/tacontigo';
 import { portalSupabase } from '@/lib/portal/supabase-server';
-import type { ClientSnapshot, ClientStatus } from '@/lib/portal/types';
+import { normalizeServices, SERVICE_AREAS, type ClientSnapshot, type ClientStatus, type ServiceArea } from '@/lib/portal/types';
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -22,7 +22,16 @@ async function requireLiveStaff() {
 /** Saves a client row, its first snapshot and its internal fields. */
 async function saveClient(snapshot: ClientSnapshot): Promise<string | null> {
   const supabase = portalSupabase();
-  const { data: row, error } = await supabase.from('portal_clients').insert({ slug: snapshot.slug, name: snapshot.name }).select('id').single();
+  const base = { slug: snapshot.slug, name: snapshot.name };
+  let { data: row, error } = await supabase
+    .from('portal_clients')
+    .insert({ ...base, services: normalizeServices(snapshot.services) })
+    .select('id')
+    .single();
+  if (error && isMissingServicesColumn(error)) {
+    // services-migration.sql not run yet: the snapshot still carries the services.
+    ({ data: row, error } = await supabase.from('portal_clients').insert(base).select('id').single());
+  }
   if (error || !row) {
     if (error?.code === '23505') return 'A client with that portal address already exists. Pick another.';
     return `Couldn't save the client: ${error?.message ?? 'unknown error'}`;
@@ -42,6 +51,14 @@ async function saveClient(snapshot: ClientSnapshot): Promise<string | null> {
     return `Couldn't save the client's dashboard: ${(snapErr ?? intErr)?.message}`;
   }
   return null;
+}
+
+function isMissingServicesColumn(error: { code?: string; message?: string }) {
+  return error.code === 'PGRST204' || error.code === '42703' || /column .*services|services.*column/i.test(error.message ?? '');
+}
+
+function readServices(form: FormData): ServiceArea[] {
+  return normalizeServices(form.getAll('services').map(String));
 }
 
 export async function addClient(_prev: FormState, form: FormData): Promise<FormState> {
@@ -70,7 +87,7 @@ export async function addClient(_prev: FormState, form: FormData): Promise<FormS
     contactEmail: text('contactEmail').toLowerCase(),
   };
   const today = new Date().toISOString().slice(0, 10);
-  const err = await saveClient(blankSnapshot(input, today));
+  const err = await saveClient({ ...blankSnapshot(input, today), services: readServices(form) });
   if (err) return { error: err };
   revalidatePath('/portal/team');
   redirect(`/portal/team/${slug}?added=1`);
@@ -80,7 +97,14 @@ export async function addClient(_prev: FormState, form: FormData): Promise<FormS
 export async function importTacontigo(): Promise<void> {
   const auth = await requireLiveStaff();
   if ('error' in auth) redirect('/portal/team');
-  const snapshot: ClientSnapshot = { ...tacontigo, metrics: tacontigo.metrics.filter((m) => m.source !== 'sample') };
+  const snapshot: ClientSnapshot = {
+    ...tacontigo,
+    metrics: tacontigo.metrics.filter((m) => m.source !== 'sample'),
+    services: ['customers'],
+    automations: [],
+    weekly: null,
+    businessTools: [],
+  };
   const err = await saveClient(snapshot);
   revalidatePath('/portal/team');
   redirect(err ? `/portal/team?error=${encodeURIComponent(err)}` : '/portal/team');
@@ -114,4 +138,27 @@ export async function inviteOwner(_prev: FormState, form: FormData): Promise<For
       ? `Invite sent to ${email}. They click the link, choose a password, and land on their dashboard.`
       : `${email} already had a login, so they can see this dashboard now. No email sent.`,
   };
+}
+
+/** Sets which areas a client pays for, and so which sections of the portal they see. */
+export async function updateServices(_prev: FormState, form: FormData): Promise<FormState> {
+  const auth = await requireLiveStaff();
+  if ('error' in auth) return { error: auth.error };
+  const slug = String(form.get('slug') ?? '');
+  const picked = form.getAll('services').map(String);
+  if (!picked.length) return { error: 'Pick at least one.' };
+  const services = readServices(form);
+
+  const supabase = portalSupabase();
+  const { data: client, error } = await supabase.from('portal_clients').update({ services }).eq('slug', slug).select('id').maybeSingle();
+  if (error) {
+    if (isMissingServicesColumn(error)) return { error: 'Run supabase/services-migration.sql in Supabase first, then save again.' };
+    return { error: `Couldn't save: ${error.message}` };
+  }
+  if (!client) return { error: 'Client not found.' };
+  revalidatePath(`/portal/team/${slug}`);
+  revalidatePath(`/portal/${slug}`);
+  revalidatePath('/portal/team');
+  const labels = SERVICE_AREAS.filter((a) => services.includes(a.id)).map((a) => a.label);
+  return { ok: `Saved. ${labels.join(', ')} ${labels.length > 1 ? 'are' : 'is'} on their dashboard.` };
 }

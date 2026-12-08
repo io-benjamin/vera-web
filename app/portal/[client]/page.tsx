@@ -5,6 +5,8 @@ import { PortalShell } from '../_components/shell';
 import { Card, formatDate, formatPeriod } from '../_components/ui';
 import { ScoreHero, ScoreTrend } from '../_components/score';
 import { ConnectionsList, MetricTiles, RankingsTable, ReviewsCard, WorkList } from '../_components/sections';
+import { AreaNav, AreaSection, BusyworkPanel, NumbersPanel } from '../_components/areas';
+import { normalizeServices } from '@/lib/portal/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +18,8 @@ export default async function ClientDashboard({ params }: { params: { client: st
   if (!data) notFound();
 
   const trend = scoreTrend(data.scoreHistory, data.checks, data.updatedAt);
+  const services = normalizeServices(data.services);
+  const multi = services.length > 1;
   const nav =
     viewer.role === 'team'
       ? [
@@ -40,38 +44,56 @@ export default async function ClientDashboard({ params }: { params: { client: st
 
       <p className="mt-6 border-l-4 border-portal-accent bg-portal-surface px-5 py-4 text-lg leading-relaxed">{data.takeaway}</p>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="space-y-6">
-          <Card title="Vera Score">
-            {data.checks.length === 0 ? (
-              <p className="portal-display text-4xl">Coming soon</p>
-            ) : (
-              <>
-                <ScoreHero trend={trend} />
-                <div className="mt-6">
-                  <ScoreTrend trend={trend} />
-                </div>
-              </>
-            )}
-            <p className="mt-2 text-xs text-portal-muted">
-              How complete your local search setup is, from 0 to 100: your Google profile, reviews, listings, website and social pages.
-            </p>
-          </Card>
-          <Card title="Reviews">
-            <ReviewsCard reviews={data.reviews} />
-          </Card>
-        </div>
-        <div className="space-y-6">
-          <Card title="This month on Google">
-            <MetricTiles metrics={data.metrics} />
-          </Card>
-          <Card title="Where you show up on Google Maps">
-            <RankingsTable rows={data.rankings} checkedFrom={data.rankingsCheckedFrom} showOrganic={false} />
-          </Card>
-        </div>
-      </div>
+      <AreaNav services={services} />
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      {services.includes('customers') && (
+        <AreaSection id="customers" showHeading={multi}>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="space-y-6">
+              <Card title="Vera Score">
+                {data.checks.length === 0 ? (
+                  <p className="portal-display text-4xl">Coming soon</p>
+                ) : (
+                  <>
+                    <ScoreHero trend={trend} />
+                    <div className="mt-6">
+                      <ScoreTrend trend={trend} />
+                    </div>
+                  </>
+                )}
+                <p className="mt-2 text-xs text-portal-muted">
+                  How complete your local search setup is, from 0 to 100: your Google profile, reviews, listings, website and social pages.
+                </p>
+              </Card>
+              <Card title="Reviews">
+                <ReviewsCard reviews={data.reviews} />
+              </Card>
+            </div>
+            <div className="space-y-6">
+              <Card title="This month on Google">
+                <MetricTiles metrics={data.metrics} />
+              </Card>
+              <Card title="Where you show up on Google Maps">
+                <RankingsTable rows={data.rankings} checkedFrom={data.rankingsCheckedFrom} showOrganic={false} />
+              </Card>
+            </div>
+          </div>
+        </AreaSection>
+      )}
+
+      {services.includes('busywork') && (
+        <AreaSection id="busywork" showHeading={multi}>
+          <BusyworkPanel automations={data.automations ?? []} />
+        </AreaSection>
+      )}
+
+      {services.includes('numbers') && (
+        <AreaSection id="numbers" showHeading={multi}>
+          <NumbersPanel weekly={data.weekly} tools={data.businessTools ?? []} />
+        </AreaSection>
+      )}
+
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
         <Card title="What we did this month">
           <WorkList items={data.workDone} empty="Nothing logged yet this month." />
         </Card>

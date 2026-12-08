@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { getViewer, listClients, type ClientView } from '@/lib/portal/data';
 import { computeScore, rankFixes, scoreBand } from '@/lib/portal/score';
-import { CLIENT_STATUS_LABELS } from '@/lib/portal/types';
+import { CLIENT_STATUS_LABELS, normalizeServices, SERVICE_AREAS } from '@/lib/portal/types';
 import { PortalShell } from '../_components/shell';
 import { formatDate, formatPeriod } from '../_components/ui';
 import { importTacontigo } from './actions';
@@ -105,6 +105,13 @@ export default async function TeamHome({ searchParams }: { searchParams: { error
                     </div>
                     <p className="mt-1 truncate text-sm text-portal-muted">
                       {[c.businessType, c.location, c.plan].filter(Boolean).join(' · ')}
+                    </p>
+                    <p className="mt-2 flex flex-wrap gap-1.5">
+                      {SERVICE_AREAS.filter((a) => normalizeServices(c.services).includes(a.id)).map((a) => (
+                        <span key={a.id} className="portal-mono border border-portal-line px-1.5 py-0.5 text-[10px] uppercase tracking-[0.06em] text-portal-muted">
+                          {a.label}
+                        </span>
+                      ))}
                     </p>
                   </div>
                   <div className="shrink-0 text-right">

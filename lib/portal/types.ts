@@ -17,7 +17,71 @@ export type CheckCategory =
 export type Owner = 'vera' | 'client' | 'both';
 
 /** Where a number came from, so sample or hand-entered data is never mistaken for live data. */
-export type DataSource = 'sample' | 'manual' | 'google_business_profile' | 'search_console' | 'analytics';
+export type DataSource = 'sample' | 'manual' | 'google_business_profile' | 'search_console' | 'analytics' | 'vera_log' | 'business_tools';
+
+/**
+ * The three things a client can pay Vera for. Each client sees only the
+ * sections for the areas they have. Clients with none set get 'customers'.
+ */
+export type ServiceArea = 'customers' | 'busywork' | 'numbers';
+
+export const SERVICE_AREAS: { id: ServiceArea; n: string; label: string; outcome: string }[] = [
+  { id: 'customers', n: '01', label: 'More customers', outcome: 'How people find you on Google, and how many of them reach out.' },
+  { id: 'busywork', n: '02', label: 'Less busywork', outcome: 'The jobs Vera runs for you, and the time they give back.' },
+  { id: 'numbers', n: '03', label: 'Clear numbers', outcome: 'Your week in numbers, in plain English.' },
+];
+
+export const DEFAULT_SERVICES: ServiceArea[] = ['customers'];
+
+export function normalizeServices(value: unknown): ServiceArea[] {
+  const ids = SERVICE_AREAS.map((a) => a.id);
+  const list = Array.isArray(value) ? value.filter((v): v is ServiceArea => ids.includes(v as ServiceArea)) : [];
+  // Keep the canonical order.
+  return list.length ? ids.filter((id) => list.includes(id)) : DEFAULT_SERVICES;
+}
+
+/** One job Vera runs for the client, like missed-call text-back. */
+export interface Automation {
+  id: string;
+  name: string;
+  /** What it does, in one plain line. */
+  does: string;
+  status: 'live' | 'setting_up' | 'paused';
+  /** Times it ran in the report period. */
+  runs: number | null;
+  previousRuns: number | null;
+  /** Owner time saved in the report period, in minutes. */
+  minutesSaved: number | null;
+  source: DataSource;
+}
+
+export interface WeeklyMetric {
+  id: string;
+  label: string;
+  value: number | null;
+  previous: number | null;
+  format: 'money' | 'count' | 'percent';
+  higherIsBetter?: boolean;
+}
+
+/** The "Clear numbers" weekly summary, built from the client's own tools. */
+export interface WeeklyNumbers {
+  /** Monday of the week, ISO date. */
+  weekOf: string;
+  /** Two or three plain-English sentences on what changed. */
+  summary: string;
+  metrics: WeeklyMetric[];
+  /** Short lines on what stood out or what to do next. */
+  highlights: string[];
+  source: DataSource;
+}
+
+/** A business tool the numbers come from (POS, accounting, booking). */
+export interface BusinessTool {
+  name: string;
+  kind: string;
+  status: 'connected' | 'not_connected';
+}
 
 /** One audit check. Every check feeds the Vera Score in proportion to its weight. */
 export interface ScoreCheck {
@@ -131,6 +195,13 @@ export interface ClientSnapshot {
   notes: string[];
   searchQueries: SearchQueryRow[] | null;
   connections: Connection[];
+  /** What the client pays for. Live clients take this from portal_clients.services. */
+  services?: ServiceArea[];
+  /** Less busywork: the jobs Vera runs. */
+  automations?: Automation[];
+  /** Clear numbers: the latest weekly summary, and the tools it is built from. */
+  weekly?: WeeklyNumbers | null;
+  businessTools?: BusinessTool[];
 }
 
 export type ClientStatus = 'onboarding' | 'active' | 'paused';

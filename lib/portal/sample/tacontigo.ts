@@ -362,4 +362,34 @@ export const tacontigo: ClientSnapshot = {
     { id: 'analytics', label: 'Google Analytics 4', status: 'not_connected' },
     { id: 'website', label: 'Website (GitHub)', status: 'connected', detail: 'io-benjamin/tacontigo' },
   ],
+  // Demo only: Tacontigo is an SEO client. The two sections below are made-up
+  // examples (tagged 'sample') so the demo shows every part of the portal.
+  // "Add Tacontigo" on the owner dashboard leaves them out.
+  services: ['customers', 'busywork', 'numbers'],
+  automations: [
+    { id: 'missed-call', name: 'Missed-call text back', does: 'Texts anyone whose call goes unanswered with the menu and order link.', status: 'live', runs: 38, previousRuns: 29, minutesSaved: 114, source: 'sample' },
+    { id: 'catering-follow-up', name: 'Catering requests answered', does: 'Replies to every catering request within 5 minutes and follows up two days later.', status: 'live', runs: 11, previousRuns: 7, minutesSaved: 165, source: 'sample' },
+    { id: 'review-ask', name: 'Review requests', does: 'Sends a review link the day after a catering order.', status: 'live', runs: 14, previousRuns: 9, minutesSaved: 28, source: 'sample' },
+    { id: 'post-drafts', name: 'Weekly Google posts drafted', does: 'Drafts the week\'s Google post from new photos for you to OK.', status: 'setting_up', runs: null, previousRuns: null, minutesSaved: null, source: 'sample' },
+  ],
+  weekly: {
+    weekOf: '2026-11-30',
+    summary: 'Sales were up about 10% on the week before, mostly from Saturday and one catering order on Friday. Average order went up too. Tuesday was the slowest day again.',
+    metrics: [
+      { id: 'sales', label: 'Sales', value: 6840, previous: 6210, format: 'money' },
+      { id: 'orders', label: 'Orders', value: 412, previous: 388, format: 'count' },
+      { id: 'avg_order', label: 'Average order', value: 16.6, previous: 16.01, format: 'money' },
+      { id: 'catering', label: 'Catering requests', value: 3, previous: 1, format: 'count' },
+    ],
+    highlights: [
+      'Saturday was the best day at $1,620.',
+      'Birria tacos were the top seller, in 31% of orders.',
+      'Tuesday has been the slowest day four weeks running. A Tuesday special could be worth a try.',
+    ],
+    source: 'sample',
+  },
+  businessTools: [
+    { name: 'Toast', kind: 'Point of sale', status: 'connected' },
+    { name: 'QuickBooks', kind: 'Accounting', status: 'not_connected' },
+  ],
 };
