@@ -1,7 +1,9 @@
 import { notFound, redirect } from 'next/navigation';
 import { describeUsers, hasAdminKey } from '@/lib/portal/admin';
 import { getClientMemberIds, getTeamSnapshot, getViewer } from '@/lib/portal/data';
-import { InviteForm } from '../forms';
+import { InviteForm, ServicesForm } from '../forms';
+import { BusyworkPanel, NumbersPanel } from '../../_components/areas';
+import { normalizeServices, SERVICE_AREAS } from '@/lib/portal/types';
 import { computeScore, rankFixes, scoreByCategory, scoreTrend } from '@/lib/portal/score';
 import { PortalShell } from '../../_components/shell';
 import { Card, formatDate, formatPeriod } from '../../_components/ui';
@@ -26,6 +28,7 @@ export default async function TeamClientPage({ params, searchParams }: { params:
   const adminKey = hasAdminKey();
   const memberIds = await getClientMemberIds(viewer, data.slug);
   const members = adminKey && memberIds.length ? await describeUsers(memberIds) : [];
+  const services = normalizeServices(data.services);
 
   return (
     <PortalShell
@@ -92,6 +95,16 @@ export default async function TeamClientPage({ params, searchParams }: { params:
         </Card>
       </div>
 
+      <div className="mt-6">
+        <Card title="What they pay for" aside={<span className="text-xs text-portal-muted">Their dashboard shows only these</span>}>
+          <ServicesForm
+            slug={data.slug}
+            services={services}
+            disabledReason={viewer.mode !== 'live' ? 'Saving works on the live portal, not in demo mode.' : undefined}
+          />
+        </Card>
+      </div>
+
       {!hasAudit ? (
         <div className="mt-6">
           <Card title="Vera Score">
@@ -148,6 +161,20 @@ export default async function TeamClientPage({ params, searchParams }: { params:
       </div>
 
       </>
+      )}
+
+      {services.includes('busywork') && (
+        <div className="mt-10">
+          <h2 className="portal-display mb-4 text-3xl">{SERVICE_AREAS[1].label}</h2>
+          <BusyworkPanel automations={data.automations ?? []} />
+        </div>
+      )}
+
+      {services.includes('numbers') && (
+        <div className="mt-10">
+          <h2 className="portal-display mb-4 text-3xl">{SERVICE_AREAS[2].label}</h2>
+          <NumbersPanel weekly={data.weekly} tools={data.businessTools ?? []} />
+        </div>
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">

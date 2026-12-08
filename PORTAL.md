@@ -13,6 +13,20 @@ color group and the `/portal`-only middleware.
 | `/portal/team` | team | All clients with score, change and top fix |
 | `/portal/team/[client]` | team | Score by area, fixes ranked by score points per hour, rankings, competitors, every check, Search Console queries, notes |
 
+## Service areas
+
+The client dashboard has three sections, matching the site: **More customers**
+(score, Google numbers, rankings, reviews), **Less busywork** (`automations`:
+jobs Vera runs, times run, time saved) and **Clear numbers** (`weekly`: a
+plain-English weekly summary plus `businessTools` it is built from).
+
+Each client sees only what they pay for: `portal_clients.services`
+(`customers`, `busywork`, `numbers`), set under "What they pay for" on the
+team page. Run `supabase/services-migration.sql` once to add the column;
+until then everyone sees More customers only. A section with no data yet
+shows a calm "on the way" state. Automations and weekly numbers are entered
+by hand in the snapshot for now; POS and accounting connections come later.
+
 ## Demo mode
 
 With no `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`, or with

@@ -3,7 +3,8 @@
 import { useFormState, useFormStatus } from 'react-dom';
 import { useState } from 'react';
 import { slugify } from '@/lib/portal/blank';
-import { addClient, inviteOwner, type FormState } from './actions';
+import { SERVICE_AREAS, type ServiceArea } from '@/lib/portal/types';
+import { addClient, inviteOwner, updateServices, type FormState } from './actions';
 
 export const input =
   'mt-1.5 w-full border-[1.5px] border-portal-ink bg-portal-surface px-3 py-2.5 text-portal-ink outline-none focus:border-portal-accent';
@@ -87,6 +88,12 @@ export function AddClientForm() {
         </div>
       </fieldset>
 
+      <fieldset>
+        <legend className="portal-display mb-1 text-2xl">What they pay for</legend>
+        <p className="mb-4 text-sm text-portal-muted">Their dashboard only shows these sections. You can change it later.</p>
+        <ServiceChoices defaults={['customers']} />
+      </fieldset>
+
       <fieldset className="grid gap-5 sm:grid-cols-2">
         <legend className="portal-display mb-1 text-2xl">Main contact</legend>
         <p className="text-sm text-portal-muted sm:col-span-2">Optional. Nothing is emailed now; you can invite them to the portal from their page when you&apos;re ready.</p>
@@ -116,6 +123,36 @@ export function InviteForm({ slug, defaultEmail, disabledReason }: { slug: strin
       </div>
       {disabledReason && !state && <p className="text-sm text-portal-muted">{disabledReason}</p>}
       <Message state={state} />
+    </form>
+  );
+}
+
+function ServiceChoices({ defaults }: { defaults: ServiceArea[] }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-3">
+      {SERVICE_AREAS.map((a) => (
+        <label key={a.id} className="flex cursor-pointer items-start gap-3 border border-portal-line bg-portal-surface p-4 has-[:checked]:border-portal-ink">
+          <input type="checkbox" name="services" value={a.id} defaultChecked={defaults.includes(a.id)} className="mt-1 h-4 w-4 accent-[var(--portal-accent)]" />
+          <span>
+            <span className="block font-medium">{a.label}</span>
+            <span className="block text-xs text-portal-muted">{a.outcome}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+export function ServicesForm({ slug, services, disabledReason }: { slug: string; services: ServiceArea[]; disabledReason?: string }) {
+  const [state, action] = useFormState(updateServices, undefined);
+  return (
+    <form action={action} className="space-y-4">
+      <input type="hidden" name="slug" value={slug} />
+      <ServiceChoices defaults={services} />
+      <div className="flex flex-wrap items-center gap-4">
+        {disabledReason ? <p className="text-sm text-portal-muted">{disabledReason}</p> : <Submit idle="Save" busy="Saving…" />}
+        <Message state={state} />
+      </div>
     </form>
   );
 }

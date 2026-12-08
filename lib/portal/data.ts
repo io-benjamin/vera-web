@@ -1,5 +1,5 @@
 import 'server-only';
-import type { ClientSnapshot } from './types';
+import { normalizeServices, type ClientSnapshot } from './types';
 import { tacontigo } from './sample/tacontigo';
 import { isPortalDemo, isPortalUnavailable, portalSupabase } from './supabase-server';
 
@@ -62,6 +62,7 @@ export async function getTeamSnapshot(viewer: Viewer, slug: string): Promise<Cli
     ...snapshot,
     ...((internal?.data as Partial<ClientSnapshot>) ?? {}),
     slug,
+    services: normalizeServices(client.services ?? snapshot.services),
   } as ClientSnapshot;
 }
 
@@ -76,19 +77,18 @@ export async function getClientView(viewer: Viewer, slug: string): Promise<Clien
   const client = await loadClientRow(slug);
   if (!client) return null;
   const snapshot = await loadLatestSnapshot(client.id);
-  return snapshot ? stripInternal({ ...snapshot, slug } as ClientSnapshot) : null;
+  return snapshot ? stripInternal({ ...snapshot, slug, services: normalizeServices(client.services ?? snapshot.services) } as ClientSnapshot) : null;
 }
 
 /** Every client the viewer can see, with its latest snapshot. */
 export async function listClients(viewer: Viewer): Promise<ClientView[]> {
   if (viewer.mode === 'demo') return SAMPLE_CLIENTS.map(stripInternal);
-  const supabase = portalSupabase();
   // Row-level security limits this to the viewer's own clients unless they are staff.
-  const { data: clients } = await supabase.from('portal_clients').select('id, slug').order('name');
+  const clients = await selectClients((q) => q.order('name'));
   const views = await Promise.all(
-    (clients ?? []).map(async (c) => {
+    clients.map(async (c) => {
       const s = await loadLatestSnapshot(c.id);
-      return s ? stripInternal({ ...s, slug: c.slug } as ClientSnapshot) : null;
+      return s ? stripInternal({ ...s, slug: c.slug, services: normalizeServices(c.services ?? s.services) } as ClientSnapshot) : null;
     }),
   );
   return views.filter((v): v is ClientView => v !== null);
@@ -100,9 +100,25 @@ function stripInternal(s: ClientSnapshot): ClientView {
   return copy as ClientView;
 }
 
-async function loadClientRow(slug: string) {
-  const { data } = await portalSupabase().from('portal_clients').select('id, slug').eq('slug', slug).maybeSingle();
-  return data;
+type ClientRow = { id: string; slug: string; services?: string[] | null };
+
+/**
+ * Reads portal_clients rows with their services. If the services column
+ * isn't there yet (supabase/services-migration.sql not run), falls back to
+ * the snapshot's services so the portal keeps working.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function selectClients(refine: (q: any) => any): Promise<ClientRow[]> {
+  const table = () => portalSupabase().from('portal_clients');
+  const withServices = await refine(table().select('id, slug, services'));
+  if (!withServices.error) return (withServices.data ?? []) as ClientRow[];
+  const plain = await refine(table().select('id, slug'));
+  return (plain.data ?? []) as ClientRow[];
+}
+
+async function loadClientRow(slug: string): Promise<ClientRow | null> {
+  const rows = await selectClients((q) => q.eq('slug', slug).limit(1));
+  return rows[0] ?? null;
 }
 
 async function loadLatestSnapshot(clientId: string): Promise<ClientView | null> {

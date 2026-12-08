@@ -36,6 +36,8 @@ const SOURCE_LABEL: Record<DataSource, string> = {
   google_business_profile: 'Google profile',
   search_console: 'Search Console',
   analytics: 'Analytics',
+  vera_log: 'Vera logs',
+  business_tools: 'Your tools',
 };
 
 /** Small label naming where a number came from. Sample data is always flagged. */
@@ -53,17 +55,31 @@ export function SourceTag({ source }: { source: DataSource }) {
   );
 }
 
-export function Delta({ value, previous, higherIsBetter = true, suffix = '' }: { value: number | null; previous: number | null; higherIsBetter?: boolean; suffix?: string }) {
+export function Delta({
+  value,
+  previous,
+  higherIsBetter = true,
+  suffix = '',
+  period = 'month',
+  format = (n: number) => String(n),
+}: {
+  value: number | null;
+  previous: number | null;
+  higherIsBetter?: boolean;
+  suffix?: string;
+  period?: 'month' | 'week';
+  format?: (n: number) => string;
+}) {
   if (value == null || previous == null) return <span className="text-xs text-portal-muted">No earlier data</span>;
-  const diff = value - previous;
-  if (diff === 0) return <span className="text-xs text-portal-muted">Same as last month</span>;
+  const diff = Math.round((value - previous) * 100) / 100;
+  if (diff === 0) return <span className="text-xs text-portal-muted">Same as last {period}</span>;
   const good = diff > 0 === higherIsBetter;
   const pct = previous ? Math.round((diff / previous) * 100) : null;
   return (
     <span className={`text-xs font-medium ${good ? 'text-portal-good' : 'text-portal-bad'}`}>
-      {diff > 0 ? '▲' : '▼'} {Math.abs(diff)}
+      {diff > 0 ? '▲' : '▼'} {format(Math.abs(diff))}
       {suffix}
-      {pct != null && ` (${diff > 0 ? '+' : '−'}${Math.abs(pct)}%)`} vs last month
+      {pct != null && ` (${diff > 0 ? '+' : '−'}${Math.abs(pct)}%)`} vs last {period}
     </span>
   );
 }
