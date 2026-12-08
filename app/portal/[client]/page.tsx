@@ -7,11 +7,13 @@ import { ScoreHero, ScoreTrend } from '../_components/score';
 import { ConnectionsList, MetricTiles, RankingsTable, ReviewsCard, WorkList } from '../_components/sections';
 import { AreaNav, AreaSection, BusyworkPanel, NumbersPanel } from '../_components/areas';
 import { normalizeServices } from '@/lib/portal/types';
+import { getClientActivity } from '@/lib/portal/activity';
+import { NeedsYouList, RunList } from '../_components/activity';
 
 export const dynamic = 'force-dynamic';
 
 // The client's own dashboard. It replaces the monthly PDF report.
-export default async function ClientDashboard({ params }: { params: { client: string } }) {
+export default async function ClientDashboard({ params, searchParams }: { params: { client: string }; searchParams: { notice?: string } }) {
   const viewer = await getViewer();
   if (!viewer) redirect(`/portal/login?next=/portal/${params.client}`);
   const data = await getClientView(viewer, params.client);
@@ -20,6 +22,7 @@ export default async function ClientDashboard({ params }: { params: { client: st
   const trend = scoreTrend(data.scoreHistory, data.checks, data.updatedAt);
   const services = normalizeServices(data.services);
   const multi = services.length > 1;
+  const activity = services.includes('busywork') ? await getClientActivity(viewer, data.slug) : null;
   const nav =
     viewer.role === 'team'
       ? [
@@ -83,7 +86,22 @@ export default async function ClientDashboard({ params }: { params: { client: st
 
       {services.includes('busywork') && (
         <AreaSection id="busywork" showHeading={multi}>
-          <BusyworkPanel automations={data.automations ?? []} />
+          {activity && activity.tasks.length > 0 && (
+            <div className="mb-6">
+              <Card title={`Needs you · ${activity.tasks.length}`}>
+                {searchParams.notice === 'demo' && <p className="mb-3 text-sm text-portal-warn">Demo mode: nothing is saved.</p>}
+                <NeedsYouList tasks={activity.tasks} back={`/portal/${data.slug}`} />
+              </Card>
+            </div>
+          )}
+          <BusyworkPanel automations={activity?.automations ?? data.automations ?? []} />
+          {activity?.ready && (activity.runs.length > 0 || activity.automations) && (
+            <div className="mt-6">
+              <Card title="Recent activity" aside={<span className="text-xs text-portal-muted">Every job, step by step. Open one to see the conversation.</span>}>
+                <RunList runs={activity.runs} />
+              </Card>
+            </div>
+          )}
         </AreaSection>
       )}
 

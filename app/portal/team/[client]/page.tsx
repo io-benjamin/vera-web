@@ -2,6 +2,10 @@ import { notFound, redirect } from 'next/navigation';
 import { describeUsers, hasAdminKey } from '@/lib/portal/admin';
 import { getClientMemberIds, getTeamSnapshot, getViewer } from '@/lib/portal/data';
 import { InviteForm, ServicesForm } from '../forms';
+import { AutomationForm, NewKeyForm } from '../ai-forms';
+import { getClientActivity, getClientAiSetup } from '@/lib/portal/activity';
+import { revokeIngestKey } from '../../ai-actions';
+import Link from 'next/link';
 import { BusyworkPanel, NumbersPanel } from '../../_components/areas';
 import { normalizeServices, SERVICE_AREAS } from '@/lib/portal/types';
 import { computeScore, rankFixes, scoreByCategory, scoreTrend } from '@/lib/portal/score';
@@ -29,12 +33,16 @@ export default async function TeamClientPage({ params, searchParams }: { params:
   const memberIds = await getClientMemberIds(viewer, data.slug);
   const members = adminKey && memberIds.length ? await describeUsers(memberIds) : [];
   const services = normalizeServices(data.services);
+  const [ai, activity] = services.includes('busywork')
+    ? await Promise.all([getClientAiSetup(viewer, data.slug), getClientActivity(viewer, data.slug)])
+    : [null, null];
 
   return (
     <PortalShell
       viewer={viewer}
       nav={[
         { href: '/portal/team', label: 'All clients' },
+        { href: '/portal/team/activity', label: 'AI activity' },
         { href: `/portal/team/${data.slug}`, label: 'Team view', active: true },
         { href: `/portal/${data.slug}`, label: 'Client view' },
       ]}
@@ -166,7 +174,68 @@ export default async function TeamClientPage({ params, searchParams }: { params:
       {services.includes('busywork') && (
         <div className="mt-10">
           <h2 className="portal-display mb-4 text-3xl">{SERVICE_AREAS[1].label}</h2>
-          <BusyworkPanel automations={data.automations ?? []} />
+          <BusyworkPanel automations={activity?.automations ?? data.automations ?? []} />
+          {ai && (
+            <div id="ai" className="mt-6 scroll-mt-6">
+              <Card
+                title="AI automations (team only)"
+                aside={
+                  <Link href={`/portal/team/activity?client=${data.slug}`} className="text-xs underline">
+                    Full activity log{ai.openTasks ? ` · ${ai.openTasks} open` : ''}
+                  </Link>
+                }
+              >
+                {!ai.ready ? (
+                  <p className="text-sm text-portal-warn">
+                    Run <code className="portal-mono">supabase/ai-activity-migration.sql</code> in Supabase to turn on the activity log.
+                  </p>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="space-y-5 divide-y divide-portal-line">
+                      {ai.automations.map((a) => (
+                        <div key={a.id} className="pt-5 first:pt-0">
+                          <AutomationForm slug={data.slug} automation={a} disabled={viewer.mode !== 'live'} />
+                        </div>
+                      ))}
+                    </div>
+                    <details className="border-t border-portal-line pt-4">
+                      <summary className="cursor-pointer text-sm font-semibold">+ Add an automation</summary>
+                      <p className="mb-3 mt-1 text-xs text-portal-muted">Optional: automations also appear on their own the first time they post an event.</p>
+                      <AutomationForm slug={data.slug} disabled={viewer.mode !== 'live'} />
+                    </details>
+                    <div className="border-t border-portal-line pt-4">
+                      <h3 className="portal-mono mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-portal-muted">Keys for posting events</h3>
+                      <p className="mb-3 text-sm text-portal-muted">
+                        Automations send each step to <code className="portal-mono">POST /api/ai/events</code> with <code className="portal-mono">Authorization: Bearer &lt;key&gt;</code>. A key can only write to {data.name}.
+                      </p>
+                      {ai.keys.length > 0 && (
+                        <ul className="mb-4 divide-y divide-portal-line text-sm">
+                          {ai.keys.map((k) => (
+                            <li key={k.id} className="flex flex-wrap items-center justify-between gap-3 py-2">
+                              <span>
+                                {k.label} <span className="portal-mono text-xs text-portal-muted">{k.keyHint}…</span>
+                              </span>
+                              <span className="flex items-center gap-3 text-xs text-portal-muted">
+                                {k.revokedAt ? 'Revoked' : k.lastUsedAt ? `Last used ${formatDate(k.lastUsedAt.slice(0, 10))}` : 'Never used'}
+                                {!k.revokedAt && (
+                                  <form action={revokeIngestKey}>
+                                    <input type="hidden" name="slug" value={data.slug} />
+                                    <input type="hidden" name="id" value={k.id} />
+                                    <button className="text-portal-bad underline">Revoke</button>
+                                  </form>
+                                )}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <NewKeyForm slug={data.slug} disabledReason={viewer.mode !== 'live' ? 'Keys work on the live portal, not in demo mode.' : undefined} />
+                    </div>
+                  </div>
+                )}
+              </Card>
+            </div>
+          )}
         </div>
       )}
 
