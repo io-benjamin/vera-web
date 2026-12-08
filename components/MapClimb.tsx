@@ -36,6 +36,9 @@ export default function MapClimb() {
         {[[95, 190], [320, 250], [430, 400], [210, 440]].map(([cx, cy]) => (
           <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" fill="var(--pin)" />
         ))}
+      </svg>
+      {/* The pulse and pin sit on their own layer, so the looping pulse doesn't repaint the whole map. */}
+      <svg viewBox="0 0 520 560" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" style={{ willChange: 'transform' }} aria-hidden="true">
         <circle className="vera-pin-pulse" cx="250" cy="320" r="16" fill="var(--forest)" />
         <circle cx="250" cy="320" r={pinR} fill="var(--forest)" stroke="var(--paper)" strokeWidth="3" style={{ transition: 'r 600ms ease' }} />
       </svg>
@@ -54,14 +57,14 @@ export default function MapClimb() {
           {rows.map((r) => (
             <div
               key={r.name}
-              className="absolute inset-x-0 flex h-14 items-center gap-3 border-b border-[var(--line-soft)] px-4"
+              className="absolute inset-x-0 top-0 flex h-14 items-center gap-3 border-b border-[var(--line-soft)] px-4"
               style={{
-                top: (r.rank - 1) * 59,
+                transform: `translateY(${(r.rank - 1) * 59}px)`,
                 opacity: r.rank > 5 ? 0 : 1,
                 background: r.me ? 'var(--forest)' : 'var(--paper)',
                 color: r.me ? '#fff' : 'var(--ink)',
                 zIndex: r.me ? 2 : 1,
-                transition: 'top 700ms cubic-bezier(.2,.8,.2,1), opacity 400ms',
+                transition: 'transform 700ms cubic-bezier(.2,.8,.2,1), opacity 400ms',
               }}
             >
               <span className="font-display w-[34px] text-[30px]">{r.rank}</span>

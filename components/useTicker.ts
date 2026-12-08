@@ -16,7 +16,12 @@ export function useTicker(intervalMs: number, restAt: number) {
     let timer: ReturnType<typeof setInterval> | null = null;
     const start = () => { if (!timer) timer = setInterval(() => setTick((t) => t + 1), intervalMs); };
     const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.1 });
+    const el = ref.current;
+    // data-offscreen also pauses the section's CSS loops (pin pulse, caret) while it's out of view.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.removeAttribute('data-offscreen'); start(); }
+      else { el.setAttribute('data-offscreen', ''); stop(); }
+    });
     io.observe(ref.current);
     return () => { stop(); io.disconnect(); };
   }, [intervalMs]);
