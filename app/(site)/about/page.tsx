@@ -37,7 +37,7 @@ export default function AboutPage() {
           <SectionTitle>What we believe</SectionTitle>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {beliefs.map(([t, d]) => (
-              <div key={t} data-reveal className="border-[1.5px] border-ink bg-paper p-7">
+              <div key={t} data-reveal className="soft-card p-7">
                 <h3 className="font-display text-[32px]">{t}</h3>
                 <p className="mt-2 text-[17px] leading-relaxed text-body">{d}</p>
               </div>

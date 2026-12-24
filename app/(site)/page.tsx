@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import HomeBelow from '@/components/HomeBelow';
 import MapClimb from '@/components/MapClimb';
 import MorphWord from '@/components/MorphWord';
+import PreviewSwitch from '@/components/PreviewSwitch';
 import { Container, Eyebrow } from '@/components/Blocks';
 import { site } from '@/lib/site';
 
@@ -44,18 +46,8 @@ export default function Home() {
         </div>
       </Container>
 
-      <Container>
-        <section data-reveal className="flex flex-wrap items-end justify-between gap-8 border-t border-line pb-28 pt-20">
-          <h2 className="font-display flex-[1_1_520px] text-[clamp(40px,5vw,72px)] leading-[0.9]">
-            Built for the
-            <br />
-            <span className="text-forest">businesses that build.</span>
-          </h2>
-          <p className="max-w-[24em] flex-[0_1_420px] text-[19px] leading-relaxed text-body">
-            Tell us what&apos;s slowing you down and we&apos;ll tell you honestly whether we can help.
-          </p>
-        </section>
-      </Container>
+      <HomeBelow />
+      <PreviewSwitch current="a" />
     </>
   );
 }

@@ -29,14 +29,14 @@ export default function WorkPage() {
           <SectionTitle>Case studies</SectionTitle>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {caseStudies.map((c) => (
-              <Link key={c.slug} href={`/work/${c.slug}`} data-reveal className="group block border-[1.5px] border-ink bg-ink p-8 text-[var(--cream)] no-underline">
+              <Link key={c.slug} href={`/work/${c.slug}`} data-reveal className="group block rounded-[14px] bg-ink p-8 text-[var(--cream)] no-underline">
                 <div className="font-mono text-[13px] text-mint">{c.type} · {c.location} · {c.status === 'in-progress' ? 'In progress' : 'Complete'}</div>
                 <h3 className="font-display mt-3 text-[48px] leading-none">{c.name}</h3>
                 <p className="mt-3 text-[17px] leading-relaxed text-on-dark">{c.summary}</p>
                 <span className="mt-5 inline-block font-semibold text-mint group-hover:underline">Read the case study →</span>
               </Link>
             ))}
-            <Link href="/contact" data-reveal className="block border-[1.5px] border-dashed border-ink p-8 no-underline hover:bg-paper">
+            <Link href="/contact" data-reveal className="block rounded-[14px] border border-dashed border-ink p-8 no-underline hover:bg-paper">
               <div className="font-mono text-[13px] text-muted">Case study #2</div>
               <h3 className="font-display mt-3 text-[48px] leading-none">Your business?</h3>
               <p className="mt-3 text-[17px] leading-relaxed text-body">The first 3 clients get 40% off their first 3 months in exchange for a published case study.</p>

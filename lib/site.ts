@@ -28,7 +28,6 @@ export const pillars = [
 export const nav = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
 ];
 
 export const footerNav = [
