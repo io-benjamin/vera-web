@@ -31,7 +31,7 @@ export default function Header() {
           </a>
           <span className="hidden sm:block">
             <Link href="/contact" className="btn btn-ink text-[15px]">
-              Book an assessment
+              Get in touch
             </Link>
           </span>
           <button
@@ -65,7 +65,7 @@ export default function Header() {
             </li>
             <li className="pt-5">
               <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-forest w-full">
-                Book an assessment
+                Get in touch
               </Link>
             </li>
           </ul>

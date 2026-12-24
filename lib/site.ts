@@ -11,9 +11,9 @@ export const site = {
   city: 'Chester',
   region: 'VA',
   areaServed: ['Chester, VA', 'Chesterfield County, VA', 'Richmond, VA', 'Midlothian, VA', 'Henrico, VA'],
-  tagline: 'Your business. Better connected.',
+  tagline: 'Technology partner for the businesses that build.',
   description:
-    'Vera is the technology partner for small businesses in Chester and Richmond, VA. We help you get found on Google without ads, take repeat work off your plate with practical AI, and see how your business is really doing.',
+    'Vera is a technology partner for contractors, staffing companies and other small businesses in Chester and Richmond, VA. We help you find more work and spend less time on the busywork around it.',
 };
 
 // The three things Vera takes responsibility for: Growth, Operations, Intelligence.
@@ -23,12 +23,12 @@ export const pillars = [
   { n: '03', name: 'Clear numbers', href: '/intelligence', title: 'Know your numbers', desc: 'Sales, jobs and leads in one place, with a plain-English summary of what changed and what to do next.', cta: 'See the numbers' },
 ];
 
+// Minimal nav (12/24): the service and pricing pages still exist but are no longer linked
+// while the offer is being decided.
 export const nav = [
-  { href: '/local-seo', label: 'More customers' },
-  { href: '/ai', label: 'Less busywork' },
-  { href: '/intelligence', label: 'Clear numbers' },
   { href: '/work', label: 'Work' },
-  { href: '/pricing', label: 'Pricing' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export const footerNav = [
