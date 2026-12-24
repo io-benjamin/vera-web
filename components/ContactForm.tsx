@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { site } from '@/lib/site';
 
-const field = 'mt-2 w-full border-[1.5px] border-ink bg-paper px-4 py-3.5 text-[17px]';
+const field = 'mt-2 w-full rounded-[10px] border border-ink bg-paper px-4 py-3.5 text-[17px]';
 
 export default function ContactForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'fallback'>('idle');
@@ -29,7 +29,7 @@ export default function ContactForm() {
 
   if (state === 'sent') {
     return (
-      <div role="status" className="border-[1.5px] border-ink bg-paper p-8">
+      <div role="status" className="soft-card p-8">
         <h2 className="font-display text-[40px]">Got it. Thanks!</h2>
         <p className="mt-2 text-[18px] text-body">We&apos;ll reply within one business day.</p>
       </div>

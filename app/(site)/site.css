@@ -1,6 +1,6 @@
 /* Marketing site styles. Scoped to the (site) route group so the portal keeps its own look. */
 .site {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
 }
@@ -29,7 +29,7 @@
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 48px; padding: 0.85rem 1.5rem; font-weight: 600; text-decoration: none;
+  min-height: 48px; padding: 0.85rem 1.5rem; border-radius: 10px; font-weight: 600; text-decoration: none;
   transition: background-color 200ms, color 200ms, transform 200ms;
 }
 .btn:active { transform: translateY(1px); }
@@ -66,6 +66,21 @@
 .morph-word { position: relative; display: inline-block; white-space: nowrap; }
 .morph-word-inner { display: inline-grid; }
 .morph-word-inner > span { grid-area: 1 / 1; white-space: nowrap; }
+
+/* Quiet, minimal look: faint grid paper, marker highlight, soft cards. */
+.grid-paper {
+  background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(#000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.marker, .marker-word .morph-word-inner > span { background: linear-gradient(var(--mint), var(--mint)) 0 72% / 100% 0.34em no-repeat; }
+/* Each rotating word carries its own highlight, so the band is only as wide as the word. */
+.marker-word .morph-word-inner { justify-items: start; }
+.soft-card { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.sentence { text-transform: none; letter-spacing: -0.01em; }
 
 /* Page loader: only appears if a page takes a moment, so quick page changes don't flash it. */
 .vera-loader-delay { opacity: 0; animation: vera-loader-in 300ms ease 450ms forwards; }

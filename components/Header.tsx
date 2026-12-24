@@ -12,8 +12,8 @@ export default function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
 
   return (
-    <header className="relative z-20 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
-      <div className="flex items-center justify-between gap-4 py-6">
+    <header className="sticky top-0 z-30 border-b border-line bg-paper">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-14">
         <Link href="/" className="no-underline" aria-label="Vera home">
           <Logo size={48} animate={pathname === '/'} />
         </Link>
@@ -31,12 +31,12 @@ export default function Header() {
           </a>
           <span className="hidden sm:block">
             <Link href="/contact" className="btn btn-ink text-[15px]">
-              Book an assessment
+              Get in touch
             </Link>
           </span>
           <button
             type="button"
-            className="inline-flex min-h-12 min-w-12 items-center justify-center border-[1.5px] border-ink md:hidden"
+            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-[10px] border border-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -49,7 +49,7 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t-[1.5px] border-ink pb-6 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line px-5 pb-6 sm:px-8 md:hidden">
           <ul className="flex flex-col">
             {nav.map((item) => (
               <li key={item.href}>
@@ -65,7 +65,7 @@ export default function Header() {
             </li>
             <li className="pt-5">
               <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-forest w-full">
-                Book an assessment
+                Get in touch
               </Link>
             </li>
           </ul>
